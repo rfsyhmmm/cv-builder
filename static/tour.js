@@ -1,5 +1,9 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 rfsyhmmm - See LICENSE for full GNU AGPLv3 terms.
+
 (function () {
   const SKIP_KEY = "cv_builder_skip_guide_v1";
+  const safeClone = (v) => (typeof window.cloneData === "function" ? window.cloneData(v) : JSON.parse(JSON.stringify(v)));
 
   const DEMO_TOUR_STATE = {
     layout: "harvard",
@@ -98,7 +102,9 @@
   }
 
   function every(fn, ms) {
-    const id = setInterval(fn, ms);
+    const id = setInterval(() => {
+      if (!document.hidden) fn();
+    }, ms);
     timers.push(id);
     return id;
   }
@@ -180,7 +186,7 @@
           if (pos > targetName.length + targetRole.length + 8) pos = 0;
         }
         paint();
-        every(paint, 125);
+        every(paint, 185);
       }
     },
     {
@@ -337,7 +343,7 @@
           if (pos > sample.length + 6) pos = 11;
         }
         tick();
-        every(tick, 145);
+        every(tick, 195);
       }
     },
     {
@@ -472,10 +478,10 @@
   window.startGuide = function () {
     if (active) return;
     active = true;
-    preTourSnapshot = structuredClone(state);
+    preTourSnapshot = safeClone(state);
     preEditMode = editCanvasMode;
 
-    state = structuredClone(DEMO_TOUR_STATE);
+    state = safeClone(DEMO_TOUR_STATE);
     editCanvasMode = false;
     renderAppNoSave();
 

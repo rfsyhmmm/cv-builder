@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later | Copyright (C) 2026 rfsyhmmm -->
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -40,13 +41,14 @@
     /* 3-Zone Top Bar */
     .topbar {
       min-height: 56px;
-      padding: 8px 18px;
+      padding: 8px 16px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: auto minmax(160px, 250px) auto;
+      justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
     }
     .topbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -73,8 +75,9 @@
       border-radius: 8px;
       padding: 0 10px;
       height: 32px;
-      min-width: 220px;
-      max-width: 300px;
+      width: 100%;
+      min-width: 150px;
+      max-width: 250px;
       transition: border-color 0.12s, background 0.12s;
     }
     .filename-wrap:focus-within {
@@ -295,21 +298,19 @@
     /* Right Preview Pane */
     .preview-pane {
       overflow: auto;
-      padding: 16px 24px 56px;
+      padding: 16px 20px 56px;
       background: #e2e8f0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      display: block;
     }
     .preview-top {
       width: 100%;
       max-width: 816px;
+      margin: 0 auto 12px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
     }
     .preview-controls { display: flex; align-items: center; gap: 8px; }
 
@@ -378,9 +379,14 @@
     }
 
     /* Exact Physical Paper Stage (96 DPI: A4 = 794x1123px, Letter = 816x1056px) */
+    .paper-scaler {
+      margin: 0 auto;
+      position: relative;
+    }
     .paper-stage {
       position: relative;
       flex-shrink: 0;
+      transform-origin: top left;
     }
     .paper {
       position: relative;
@@ -881,8 +887,22 @@
       pointer-events: none;
       transition: opacity 0.18s;
       z-index: 99;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
-    .toast.show { opacity: 1; }
+    .toast.show { opacity: 1; pointer-events: auto; }
+    .toast-undo {
+      border: 1px solid rgba(147, 197, 253, 0.6);
+      background: rgba(59, 130, 246, 0.25);
+      color: #dbeafe;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toast-undo:hover { background: rgba(59, 130, 246, 0.45); color: #ffffff; }
 
     /* Circular (?) Help Trigger in Top Navigation */
     .help-btn {
@@ -945,14 +965,12 @@
       position: fixed;
       width: 340px;
       max-width: calc(100vw - 24px);
-      background: rgba(15, 23, 42, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.35);
       border-radius: 14px;
       padding: 14px 15px 13px;
       color: #f8fafc;
-      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.45);
+      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.42);
       pointer-events: auto;
       transition: top 0.26s cubic-bezier(.22,1,.36,1), left 0.26s cubic-bezier(.22,1,.36,1);
     }
@@ -1134,8 +1152,7 @@
       position: fixed;
       inset: 0;
       z-index: 950;
-      background: rgba(15, 23, 42, 0.48);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.56);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1197,8 +1214,8 @@
     <div class="topbar-right">
       <button class="btn" onclick="document.getElementById('json-upload').click()">Load JSON</button>
       <button class="btn" onclick="exportJson()">Save JSON</button>
-      <button class="btn" onclick="exportFile('docx')">Export DOCX</button>
-      <button class="btn btn-primary" onclick="exportFile('pdf')">Export PDF</button>
+      <button id="btn-export-docx" class="btn" onclick="exportFile('docx')">Export DOCX</button>
+      <button id="btn-export-pdf" class="btn btn-primary" onclick="exportFile('pdf')">Export PDF</button>
       <button id="btn-help-guide" class="help-btn" title="Panduan Fitur" onclick="startGuide(true)">?</button>
       <input id="json-upload" type="file" accept=".json" style="display:none" onchange="importJson(event)" />
     </div>
@@ -1247,8 +1264,9 @@
 
       <div id="sections-container"></div>
       <div class="legal-foot">
-        100% Offline &amp; Privat -
-        <a href="#" onclick="openLegalModal(); return false;">Privacy Policy &amp; Terms (GNU AGPLv3)</a>
+        100% Offline &amp; Privat &middot;
+        <a href="#" onclick="openLegalModal(); return false;">Privacy &amp; GNU AGPLv3</a> &middot;
+        <a href="#" style="color:var(--danger);" onclick="resetAllData(); return false;">Reset / Hapus Data Lokal</a>
       </div>
     </section>
 
@@ -1276,25 +1294,25 @@
   <div id="legal-backdrop" class="legal-backdrop" onclick="if(event.target===this) closeLegalModal()">
     <div class="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
       <div class="legal-modal-head">
-        <h3 id="legal-modal-title">Privacy Policy, Terms &amp; Disclaimer (GNU AGPLv3)</h3>
+        <h3 id="legal-modal-title">Privacy Notice, Disclaimer &amp; GNU AGPLv3</h3>
         <button class="btn" style="height:28px;padding:0 10px;" onclick="closeLegalModal()">Tutup</button>
       </div>
-      <p>Dengan menjalankan ATS CV Builder, Anda menyetujui ketentuan dalam <code>PRIVACY.md</code> dan <code>LICENSE</code> (GNU AGPLv3):</p>
-      <h4>1. Privasi 100% Lokal &amp; Offline</h4>
+      <p><strong>ATS CV Builder</strong> - Copyright (C) 2026 <code>rfsyhmmm</code>. Lisensi penuh tersedia di file lokal <code>LICENSE</code> (GNU AGPLv3 or later) dan kode sumber resmi di <code>github.com/rfsyhmmm/cv-builder</code>.</p>
+      <h4>1. Privasi 100% Lokal &amp; Kontrol Data Mandiri (UU PDP / GDPR)</h4>
       <ul>
-        <li>Seluruh isi CV, foto profil, dan file ekspor diproses sepenuhnya di komputer Anda (<code>127.0.0.1</code>) tanpa pernah diunggah ke server mana pun.</li>
-        <li>Draf lokal hanya tersimpan di <code>localStorage</code> browser Anda dan dapat dihapus kapan saja.</li>
+        <li>Seluruh isi CV, foto profil, dan file ekspor diproses sepenuhnya di komputer Anda (<code>127.0.0.1</code>) tanpa pernah diunggah ke server mana pun. Pembuat proyek bukan Pengendali Data atas CV lokal Anda.</li>
+        <li>Draf lokal hanya tersimpan di <code>localStorage</code> browser Anda dan dapat dihapus kapan saja dalam 1 klik lewat tombol di bawah.</li>
       </ul>
       <h4>2. Lisensi Open-Source Copyleft (GNU AGPLv3)</h4>
       <ul>
-        <li>Kode sumber bebas digunakan ulang dan dimodifikasi siapa saja, namun setiap modifikasi yang didistribusikan ulang atau di-hosting online wajib tetap terbuka (open-source) di bawah GNU AGPLv3.</li>
+        <li>Anda bebas menggunakan, mempelajari, memodifikasi, dan membagikan ulang kode ini berdasarkan GNU AGPLv3. Setiap versi modifikasi yang didistribusikan ulang atau di-hosting sebagai layanan web/online wajib tetap terbuka di bawah GNU AGPLv3 beserta kode sumber lengkapnya (Pasal 5 &amp; 13).</li>
       </ul>
-      <h4>3. Tanggung Jawab Pengguna</h4>
-      <ul>
-        <li>Anda bertanggung jawab penuh menyimpan cadangan file <code>.json</code>/<code>.pdf</code>/<code>.docx</code> serta memeriksa isi dokumen sebelum dikirimkan ke rekruter.</li>
-      </ul>
-      <h4>4. Penafian Garansi ("AS-IS") &amp; Batasan Tanggung Jawab</h4>
-      <p>Aplikasi ini disediakan secara gratis <strong>"SEBAGAIMANA ADANYA" (AS-IS)</strong> tanpa garansi apa pun (GNU AGPLv3 Pasal 15 &amp; 16) dan tanpa jaminan kelulusan ATS atau penerimaan kerja. Pembuat proyek tidak bertanggung jawab atas segala kerugian langsung maupun tidak langsung, kehilangan data, atau gangguan perangkat yang timbul dari penggunaan aplikasi ini.</p>
+      <h4>3. Tanggung Jawab Pengguna, Tanpa Garansi ("AS-IS") &amp; Batasan Tanggung Jawab</h4>
+      <p>Sesuai GNU AGPLv3 Pasal 15 &amp; 16, perangkat lunak ini disediakan secara gratis <strong>"SEBAGAIMANA ADANYA" (AS-IS)</strong> tanpa garansi apa pun dan tanpa jaminan kelulusan ATS atau penerimaan kerja. Pembuat proyek tidak bertanggung jawab atas segala kerugian langsung maupun tidak langsung, kehilangan data, atau gangguan perangkat. Pastikan selalu menyimpan cadangan <code>.json</code> dan memeriksa dokumen sebelum dikirimkan.</p>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span style="font-size:12px;color:var(--muted);">Pakai komputer bersama? Hapus draf lokal setelah ekspor:</span>
+        <button class="btn" style="color:var(--danger);border-color:#fecaca;" onclick="closeLegalModal(); resetAllData();">Hapus Data Lokal &amp; Reset</button>
+      </div>
     </div>
   </div>
 
@@ -1322,18 +1340,5 @@
   <script src="/static/presets.js"></script>
   <script src="/static/app.js"></script>
   <script src="/static/tour.js"></script>
-  <script>
-    function openLegalModal() {
-      const el = document.getElementById("legal-backdrop");
-      if (el) el.classList.add("open");
-    }
-    function closeLegalModal() {
-      const el = document.getElementById("legal-backdrop");
-      if (el) el.classList.remove("open");
-    }
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeLegalModal();
-    });
-  </script>
 </body>
 </html>

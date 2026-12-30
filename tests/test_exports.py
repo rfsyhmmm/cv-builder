@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 rfsyhmmm - See LICENSE for full GNU AGPLv3 terms.
+
 import base64
 import io
 import json

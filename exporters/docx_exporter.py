@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 rfsyhmmm - See LICENSE for full GNU AGPLv3 terms.
+
 from io import BytesIO
 
 from docx import Document
@@ -7,45 +10,28 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
+from .common import (
+    as_dict,
+    as_dict_list,
+    enabled,
+    join_contact,
+    non_empty,
+    normalize_custom_blocks,
+    pack_12col_rows,
+    resolve_layout,
+    resolve_order,
+    resolve_paper_size,
+    sanitize_text,
+)
 from .image_utils import decode_profile_photo
 
 
-DEFAULT_ORDERS = {
-    "classic": ["summary", "education", "experience", "volunteering", "projects", "leadership", "awards", "courses", "skills"],
-    "harvard": ["summary", "education", "experience", "volunteering", "leadership", "projects", "awards", "courses", "skills"],
-    "jakes": ["summary", "education", "experience", "projects", "volunteering", "leadership", "awards", "courses", "skills"],
-    "hybrid": ["summary", "skills", "education", "experience", "projects", "volunteering", "leadership", "awards", "courses"],
-    "id_photo": ["experience", "education", "leadership", "volunteering", "projects", "awards", "courses", "skills"],
-}
+def _norm(val) -> str:
+    return sanitize_text(val, preserve_spaces=False, winansi_only=False)
 
 
-def _norm(text: str) -> str:
-    return (text or "").replace("\u2014", "-").replace("\u2013", "-").strip()
-
-
-def _non_empty(items):
-    return [_norm(x) for x in (items or []) if isinstance(x, str) and _norm(x)]
-
-
-def _enabled(data: dict, key: str) -> bool:
-    sec = data.get("enabledSections")
-    if not isinstance(sec, dict):
-        return True
-    return bool(sec.get(key, True))
-
-
-def _join_contact(personal: dict, sep: str = " | ") -> str:
-    parts = []
-    for key in ("location", "phone", "email", "linkedin", "github", "portfolio"):
-        val = _norm(personal.get(key) or "")
-        if val:
-            parts.append(val)
-    for cf in (personal.get("customFields") or []):
-        lbl = _norm(cf.get("label") or "")
-        val = _norm(cf.get("value") or "")
-        if val:
-            parts.append(f"{lbl}: {val}" if lbl else val)
-    return sep.join(parts)
+def _norm_keep_spaces(val) -> str:
+    return sanitize_text(val, preserve_spaces=True, winansi_only=False)
 
 
 def _add_bottom_border(paragraph, color_hex: str = "222222", sz: str = "6"):
@@ -109,66 +95,12 @@ def _set_run_font(run, font_name: str, size_pt: float, bold: bool = False, itali
         run.font.color.rgb = color
 
 
-def _normalize_custom_blocks(cs: dict):
-    blocks = cs.get("blocks")
-    if isinstance(blocks, list):
-        return blocks
-    out = []
-    for it in (cs.get("items") or []):
-        out.append(
-            {
-                "span": 12,
-                "label": it.get("title") or "",
-                "sublabel": it.get("subtitle") or "",
-                "metaRight": it.get("metaRight") or "",
-                "value": "\n".join(_non_empty(it.get("bullets"))),
-                "extraFields": it.get("extraFields") or [],
-            }
-        )
-    return out
-
-
-def _pack_12col_rows(blocks):
-    rows, cur, cur_sum = [], [], 0
-    for b in blocks:
-        span = max(1, min(12, int(b.get("span") or 12)))
-        if cur and cur_sum + span > 12:
-            rows.append(cur)
-            cur, cur_sum = [], 0
-        cur.append((b, span))
-        cur_sum += span
-    if cur:
-        rows.append(cur)
-    return rows
-
-
-def _resolve_order(data: dict, layout: str):
-    default_seq = list(DEFAULT_ORDERS.get(layout, DEFAULT_ORDERS["classic"]))
-    custom_ids = [cs.get("id") for cs in (data.get("customSections") or []) if cs.get("id")]
-    raw_order = data.get("sectionOrder")
-    if not isinstance(raw_order, list) or not raw_order:
-        if "skills" in default_seq and layout != "hybrid":
-            idx = default_seq.index("skills")
-            return default_seq[:idx] + custom_ids + default_seq[idx:]
-        return default_seq + custom_ids
-
-    seen, ordered = set(), []
-    for key in raw_order:
-        if key not in seen:
-            ordered.append(key)
-            seen.add(key)
-    for key in default_seq + custom_ids:
-        if key not in seen:
-            ordered.append(key)
-            seen.add(key)
-    return ordered
-
-
 def generate_docx_bytes(data: dict) -> bytes:
     """Generate native DOCX supporting all 5 layouts, dynamic sectionOrder, and 12-col custom grid sections."""
-    layout = (data.get("layout") or "classic").lower()
-    paper_size = (data.get("paperSize") or "A4").upper()
-    personal = data.get("personal") or {}
+    data = as_dict(data)
+    layout = resolve_layout(data)
+    paper_size = resolve_paper_size(data)
+    personal = as_dict(data.get("personal"))
 
     doc = Document()
     section = doc.sections[0]
@@ -207,11 +139,12 @@ def generate_docx_bytes(data: dict) -> bytes:
     normal_style.font.color.rgb = dark
 
     def add_section_header(title: str):
+        clean_title = _norm(title)
         p = doc.add_paragraph()
         p.paragraph_format.space_before = Pt(8)
         p.paragraph_format.space_after = Pt(3)
         p.paragraph_format.keep_with_next = True
-        r = p.add_run(title.upper() if upper_sec else title)
+        r = p.add_run(clean_title.upper() if upper_sec else clean_title)
         _set_run_font(r, font_name, sec_pt, bold=True, color=dark)
         _add_bottom_border(p, color_hex=border_hex, sz="8" if layout == "id_photo" else "6")
         return p
@@ -222,11 +155,13 @@ def generate_docx_bytes(data: dict) -> bytes:
         p.paragraph_format.space_after = Pt(space_after)
         p.paragraph_format.tab_stops.add_tab_stop(usable_width, WD_TAB_ALIGNMENT.RIGHT)
         for text, bold, italic, color in left_parts:
-            if text:
-                r = p.add_run(text.replace("\u2014", "-").replace("\u2013", "-"))
+            clean_part = _norm_keep_spaces(text)
+            if clean_part:
+                r = p.add_run(clean_part)
                 _set_run_font(r, font_name, body_pt, bold=bold, italic=italic, color=color or dark)
-        if right_text:
-            r_tab = p.add_run(" \t" + _norm(right_text))
+        clean_right = _norm(right_text)
+        if clean_right:
+            r_tab = p.add_run(" \t" + clean_right)
             _set_run_font(r_tab, font_name, body_pt - 0.3, italic=right_italic, color=dark if layout == "id_photo" else muted)
         return p
 
@@ -237,8 +172,9 @@ def generate_docx_bytes(data: dict) -> bytes:
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(1.5)
         _set_run_font(p.add_run("•  "), font_name, body_pt, color=dark)
-        if prefix_bold:
-            _set_run_font(p.add_run(prefix_bold.replace("\u2014", "-").replace("\u2013", "-")), font_name, body_pt, bold=True, color=dark)
+        clean_prefix = _norm_keep_spaces(prefix_bold)
+        if clean_prefix:
+            _set_run_font(p.add_run(clean_prefix), font_name, body_pt, bold=True, color=dark)
         _set_run_font(p.add_run(_norm(text)), font_name, body_pt, color=dark)
         return p
 
@@ -246,13 +182,14 @@ def generate_docx_bytes(data: dict) -> bytes:
         p = first_para if first_para is not None else (container.add_paragraph() if container else doc.add_paragraph())
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(space_after)
-        if prefix_bold:
-            _set_run_font(p.add_run(prefix_bold.replace("\u2014", "-").replace("\u2013", "-")), font_name, body_pt, bold=True, color=dark)
+        clean_prefix = _norm_keep_spaces(prefix_bold)
+        if clean_prefix:
+            _set_run_font(p.add_run(clean_prefix), font_name, body_pt, bold=True, color=dark)
         _set_run_font(p.add_run(_norm(text)), font_name, body_pt, color=dark)
         return p
 
     def add_extra_attrs(attrs, container=None, first_para=None):
-        valid = [a for a in (attrs or []) if _norm(a.get("value") or "")]
+        valid = [a for a in as_dict_list(attrs) if _norm(a.get("value"))]
         if not valid:
             return None
         p = first_para if first_para is not None else (container.add_paragraph() if container else doc.add_paragraph())
@@ -261,20 +198,20 @@ def generate_docx_bytes(data: dict) -> bytes:
         for idx, a in enumerate(valid):
             if idx > 0:
                 _set_run_font(p.add_run("  |  "), font_name, body_pt - 0.4, color=muted)
-            lbl, val = _norm(a.get("label") or ""), _norm(a.get("value") or "")
+            lbl, val = _norm(a.get("label")), _norm(a.get("value"))
             if lbl:
                 _set_run_font(p.add_run(f"{lbl}: "), font_name, body_pt - 0.4, bold=True, color=muted)
             _set_run_font(p.add_run(val), font_name, body_pt - 0.4, color=muted)
         return p
 
     # Header
-    full_name = _norm(personal.get("fullName") or "YOUR NAME")
-    headline = _norm(personal.get("headline") or "")
-    contact_line = _norm(_join_contact(personal, sep=contact_sep))
+    full_name = _norm(personal.get("fullName")) or "YOUR NAME"
+    headline = _norm(personal.get("headline"))
+    contact_line = _norm(join_contact(personal, sep=contact_sep))
 
     if layout == "id_photo":
         photo_io = decode_profile_photo(personal.get("photo") or "")
-        summary_txt = _norm(data.get("summary") or "") if _enabled(data, "summary") else ""
+        summary_txt = _norm(data.get("summary")) if enabled(data, "summary") else ""
 
         if photo_io:
             tbl = doc.add_table(rows=1, cols=2)
@@ -331,24 +268,24 @@ def generate_docx_bytes(data: dict) -> bytes:
                 _add_bottom_border(p_c, color_hex="111827", sz="10" if layout != "harvard" else "6")
 
     def add_summary():
-        if layout == "id_photo" or not _enabled(data, "summary"):
+        if layout == "id_photo" or not enabled(data, "summary"):
             return
-        summary = _norm(data.get("summary") or "")
+        summary = _norm(data.get("summary"))
         if not summary:
             return
         add_section_header("Summary")
         add_body_line("", summary, space_after=3)
 
     def add_experience():
-        if not _enabled(data, "experience"):
+        if not enabled(data, "experience"):
             return
-        valid = [e for e in (data.get("experience") or []) if _norm(e.get("role") or e.get("company") or "")]
+        valid = [e for e in as_dict_list(data.get("experience")) if _norm(e.get("role")) or _norm(e.get("company"))]
         if not valid:
             return
         add_section_header("Experience" if layout in ("harvard", "jakes") else "Work Experience")
         for idx, exp in enumerate(valid):
-            role, company = _norm(exp.get("role") or ""), _norm(exp.get("company") or "")
-            loc, period = _norm(exp.get("location") or ""), _norm(exp.get("period") or "")
+            role, company = _norm(exp.get("role")), _norm(exp.get("company"))
+            loc, period = _norm(exp.get("location")), _norm(exp.get("period"))
             sb = 0 if idx == 0 else 4
             if layout == "harvard":
                 add_tab_row([(company.upper(), True, False, dark)], loc, space_before=sb)
@@ -371,19 +308,19 @@ def generate_docx_bytes(data: dict) -> bytes:
                     p_loc.paragraph_format.space_after = Pt(1.5)
                     _set_run_font(p_loc.add_run(loc), font_name, body_pt - 0.5, italic=True, color=muted)
             add_extra_attrs(exp.get("extraFields"))
-            for b in _non_empty(exp.get("bullets")):
+            for b in non_empty(exp.get("bullets")):
                 add_bullet(b)
 
     def add_education():
-        if not _enabled(data, "education"):
+        if not enabled(data, "education"):
             return
-        valid = [e for e in (data.get("education") or []) if _norm(e.get("institution") or e.get("degree") or "")]
+        valid = [e for e in as_dict_list(data.get("education")) if _norm(e.get("institution")) or _norm(e.get("degree"))]
         if not valid:
             return
         add_section_header("Education")
         for idx, edu in enumerate(valid):
-            inst, deg = _norm(edu.get("institution") or ""), _norm(edu.get("degree") or "")
-            loc, period = _norm(edu.get("location") or ""), _norm(edu.get("period") or "")
+            inst, deg = _norm(edu.get("institution")), _norm(edu.get("degree"))
+            loc, period = _norm(edu.get("location")), _norm(edu.get("period"))
             sb = 0 if idx == 0 else 3
             if layout in ("harvard", "jakes"):
                 add_tab_row([(inst.upper() if layout == "harvard" else inst, True, False, dark)], loc, space_before=sb)
@@ -403,40 +340,40 @@ def generate_docx_bytes(data: dict) -> bytes:
                     p_loc.paragraph_format.space_after = Pt(1)
                     _set_run_font(p_loc.add_run(loc), font_name, body_pt - 0.5, italic=True, color=muted)
             add_extra_attrs(edu.get("extraFields"))
-            for d in _non_empty(edu.get("details")):
+            for d in non_empty(edu.get("details")):
                 if layout in ("harvard", "id_photo"):
                     add_bullet(d)
                 else:
                     add_body_line("", d, space_after=1.5)
 
     def add_projects():
-        if not _enabled(data, "projects"):
+        if not enabled(data, "projects"):
             return
-        valid = [p for p in (data.get("projects") or []) if _norm(p.get("name") or "")]
+        valid = [p for p in as_dict_list(data.get("projects")) if _norm(p.get("name"))]
         if not valid:
             return
         add_section_header("Projects")
         for idx, proj in enumerate(valid):
-            name, stack, period = _norm(proj.get("name") or ""), _norm(proj.get("techStack") or ""), _norm(proj.get("period") or "")
+            name, stack, period = _norm(proj.get("name")), _norm(proj.get("techStack")), _norm(proj.get("period"))
             parts = [(name, True, False, dark)]
             if stack:
                 c_stack = gray if layout == "id_photo" else muted
                 parts += [(" | ", False, False, c_stack), (stack, False, True, c_stack)]
             add_tab_row(parts, period, space_before=(0 if idx == 0 else 3), space_after=1.5)
             add_extra_attrs(proj.get("extraFields"))
-            for b in _non_empty(proj.get("bullets")):
+            for b in non_empty(proj.get("bullets")):
                 add_bullet(b)
 
     def add_org_block(section_key: str, heading: str):
-        if not _enabled(data, section_key):
+        if not enabled(data, section_key):
             return
-        valid = [x for x in (data.get(section_key) or []) if _norm(x.get("organization") or x.get("role") or "")]
+        valid = [x for x in as_dict_list(data.get(section_key)) if _norm(x.get("organization")) or _norm(x.get("role"))]
         if not valid:
             return
         add_section_header(heading)
         for idx, item in enumerate(valid):
-            org, role = _norm(item.get("organization") or ""), _norm(item.get("role") or "")
-            loc, period = _norm(item.get("location") or ""), _norm(item.get("period") or "")
+            org, role = _norm(item.get("organization")), _norm(item.get("role"))
+            loc, period = _norm(item.get("location")), _norm(item.get("period"))
             sb = 0 if idx == 0 else 3
             if layout == "harvard":
                 add_tab_row([(org.upper(), True, False, dark)], loc, space_before=sb)
@@ -452,46 +389,47 @@ def generate_docx_bytes(data: dict) -> bytes:
                 parts = [(role, True, False, dark)] + ([(f" - {org}", False, False, dark)] if org else [])
                 add_tab_row(parts, period, space_before=sb, space_after=1.5)
             add_extra_attrs(item.get("extraFields"))
-            for b in _non_empty(item.get("bullets")):
+            for b in non_empty(item.get("bullets")):
                 add_bullet(b)
 
     def add_awards():
-        if not _enabled(data, "awards"):
+        if not enabled(data, "awards"):
             return
-        valid = [a for a in (data.get("awards") or []) if _norm(a.get("title") or "")]
+        valid = [a for a in as_dict_list(data.get("awards")) if _norm(a.get("title"))]
         if not valid:
             return
         add_section_header("Achievements & Awards")
         for idx, item in enumerate(valid):
-            title, issuer, year = _norm(item.get("title") or ""), _norm(item.get("issuer") or ""), _norm(item.get("year") or "")
+            title, issuer, year = _norm(item.get("title")), _norm(item.get("issuer")), _norm(item.get("year"))
             parts = [(title, True, False, dark)] + ([(f" - {issuer}", False, False, gray if layout == "id_photo" else dark)] if issuer else [])
             add_tab_row(parts, year, space_before=(0 if idx == 0 else 1.5), space_after=1.5)
             add_extra_attrs(item.get("extraFields"))
 
     def add_courses():
-        if not _enabled(data, "courses"):
+        if not enabled(data, "courses"):
             return
-        valid = [c for c in (data.get("courses") or []) if _norm(c.get("name") or "")]
+        valid = [c for c in as_dict_list(data.get("courses")) if _norm(c.get("name"))]
         if not valid:
             return
         add_section_header("Certifications & Training")
         for idx, item in enumerate(valid):
-            name, provider, year = _norm(item.get("name") or ""), _norm(item.get("provider") or ""), _norm(item.get("year") or "")
+            name, provider, year = _norm(item.get("name")), _norm(item.get("provider")), _norm(item.get("year"))
             parts = [(name, True, False, dark)] + ([(f" - {provider}", False, False, gray if layout == "id_photo" else dark)] if provider else [])
             add_tab_row(parts, year, space_before=(0 if idx == 0 else 1.5), space_after=1.5)
             add_extra_attrs(item.get("extraFields"))
 
     def add_skills():
-        if not _enabled(data, "skills"):
+        if not enabled(data, "skills"):
             return
-        skills = [s for s in (data.get("skills") or []) if _norm(s.get("items") or "")]
-        languages = _norm(data.get("languages") or "")
+        skills = [s for s in as_dict_list(data.get("skills")) if _norm(s.get("items"))]
+        languages = _norm(data.get("languages"))
         if not skills and not languages:
             return
         title = "Technical Skills" if layout == "jakes" else "Core Competencies" if layout == "hybrid" else "Skills & Languages"
         add_section_header(title)
         for s in skills:
-            cat, items = _norm(s.get("category") or "Skills"), _norm(s.get("items") or "")
+            cat = _norm(s.get("category")) or "Skills"
+            items = _norm(s.get("items"))
             if layout == "id_photo":
                 add_bullet(items, prefix_bold=f"{cat}: ")
             else:
@@ -504,6 +442,7 @@ def generate_docx_bytes(data: dict) -> bytes:
 
     def _fill_block_in_cell(cell, b: dict):
         used_first = False
+
         def next_p():
             nonlocal used_first
             if not used_first:
@@ -511,8 +450,8 @@ def generate_docx_bytes(data: dict) -> bytes:
                 return cell.paragraphs[0]
             return cell.add_paragraph()
 
-        lbl, sub, meta = _norm(b.get("label") or ""), _norm(b.get("sublabel") or ""), _norm(b.get("metaRight") or "")
-        raw_val = _norm(b.get("value") or "")
+        lbl, sub, meta = _norm(b.get("label")), _norm(b.get("sublabel")), _norm(b.get("metaRight"))
+        raw_val = _norm(b.get("value"))
         lines = [ln.strip() for ln in raw_val.split("\n") if ln.strip()]
 
         if lbl:
@@ -528,7 +467,7 @@ def generate_docx_bytes(data: dict) -> bytes:
             p.paragraph_format.space_after = Pt(1)
             _set_run_font(p.add_run(sub), font_name, body_pt - 0.2, italic=True, color=muted)
 
-        valid_attrs = [a for a in (b.get("extraFields") or []) if _norm(a.get("value") or "")]
+        valid_attrs = [a for a in as_dict_list(b.get("extraFields")) if _norm(a.get("value"))]
         if valid_attrs:
             add_extra_attrs(valid_attrs, container=cell, first_para=next_p())
 
@@ -542,25 +481,25 @@ def generate_docx_bytes(data: dict) -> bytes:
     def add_custom_section(cs: dict):
         if not cs.get("enabled", True):
             return
-        sec_title = _norm(cs.get("title") or "")
-        raw_blocks = _normalize_custom_blocks(cs)
+        sec_title = _norm(cs.get("title"))
+        raw_blocks = normalize_custom_blocks(cs)
         valid_blocks = [
             b for b in raw_blocks
-            if _norm(b.get("label") or "")
-            or _norm(b.get("sublabel") or "")
-            or _norm(b.get("value") or "")
-            or any(_norm(a.get("value") or "") for a in (b.get("extraFields") or []))
+            if _norm(b.get("label"))
+            or _norm(b.get("sublabel"))
+            or _norm(b.get("value"))
+            or any(_norm(a.get("value")) for a in as_dict_list(b.get("extraFields")))
         ]
         if not sec_title or not valid_blocks:
             return
 
         add_section_header(sec_title)
-        direction = (cs.get("direction") or "vertical").lower()
+        direction = _norm(cs.get("direction") or "vertical").lower()
 
         if direction == "vertical":
             for idx, b in enumerate(valid_blocks):
-                lbl, sub, meta = _norm(b.get("label") or ""), _norm(b.get("sublabel") or ""), _norm(b.get("metaRight") or "")
-                raw_val = _norm(b.get("value") or "")
+                lbl, sub, meta = _norm(b.get("label")), _norm(b.get("sublabel")), _norm(b.get("metaRight"))
+                raw_val = _norm(b.get("value"))
                 lines = [ln.strip() for ln in raw_val.split("\n") if ln.strip()]
                 sb = 0 if idx == 0 else 3
                 if lbl or meta:
@@ -588,7 +527,7 @@ def generate_docx_bytes(data: dict) -> bytes:
                         txt = ln[2:].strip() if ln.startswith("- ") else ln
                         add_bullet(txt)
         else:
-            rows = _pack_12col_rows(valid_blocks)
+            rows = pack_12col_rows(valid_blocks)
             for r_idx, row in enumerate(rows):
                 total_span = sum(s for _, s in row)
                 ncols = len(row) + (1 if total_span < 12 else 0)
@@ -610,7 +549,12 @@ def generate_docx_bytes(data: dict) -> bytes:
                     filler = tbl.rows[0].cells[-1]
                     filler.width = int(usable_width * ((12 - total_span) / 12.0))
 
-    custom_map = {cs.get("id"): cs for cs in (data.get("customSections") or []) if cs.get("id")}
+    custom_map = {}
+    for cs in as_dict_list(data.get("customSections")):
+        cid = sanitize_text(cs.get("id"))
+        if cid:
+            custom_map[cid] = cs
+
     dispatch = {
         "summary": add_summary,
         "education": add_education,
@@ -623,7 +567,7 @@ def generate_docx_bytes(data: dict) -> bytes:
         "skills": add_skills,
     }
 
-    for sec_key in _resolve_order(data, layout):
+    for sec_key in resolve_order(data, layout):
         if sec_key in dispatch:
             dispatch[sec_key]()
         elif sec_key in custom_map:

@@ -1,4 +1,27 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 rfsyhmmm - See LICENSE for full GNU AGPLv3 terms.
+
 const STORAGE_KEY = "ats_cv_builder_state_v5";
+const SKIP_GUIDE_KEY = "cv_builder_skip_guide_v1";
+const VALID_LAYOUTS = new Set(["classic", "harvard", "jakes", "hybrid", "id_photo"]);
+const VALID_PAPERS = new Set(["A4", "LETTER"]);
+const SAFE_PHOTO_RE = /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/i;
+const FORBIDDEN_PATH_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+function cloneData(val) {
+  if (typeof structuredClone === "function") {
+    try { return structuredClone(val); } catch (e) {}
+  }
+  return JSON.parse(JSON.stringify(val));
+}
+window.cloneData = cloneData;
+
+function sanitizePhotoDataUrl(val) {
+  if (typeof val !== "string") return "";
+  const compact = val.replace(/\s+/g, "");
+  if (!compact || compact.length > 4000000) return "";
+  return SAFE_PHOTO_RE.test(compact) ? compact : "";
+}
 
 // Wipe any legacy localStorage snapshots so opening the app starts completely clean
 ["ats_cv_builder_state_v1", "ats_cv_builder_state_v2", "ats_cv_builder_state_v3", "ats_cv_builder_state_v4"].forEach(k => {
@@ -114,8 +137,22 @@ function deepNormDashes(obj) {
   return obj;
 }
 
-function normalizeCustomSection(cs, idx) {
-  const id = cs.id || `cs_${Date.now()}_${idx}`;
+function sanitizeSectionId(raw, idx, usedSet) {
+  const builtinKeys = new Set(SECTION_DEFS.map(d => d.key));
+  const clean = String(raw || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 48);
+  let candidate = clean && !builtinKeys.has(clean) ? clean : `cs_${Date.now()}_${idx}`;
+  let suffix = 1;
+  while (usedSet && usedSet.has(candidate)) {
+    candidate = `${candidate.slice(0, 40)}_${suffix++}`;
+  }
+  if (usedSet) usedSet.add(candidate);
+  return candidate;
+}
+
+function normalizeCustomSection(cs, idx, usedSet, idRemap) {
+  const rawId = cs && typeof cs.id === "string" ? cs.id : "";
+  const id = sanitizeSectionId(rawId, idx, usedSet);
+  if (idRemap && rawId && rawId !== id) idRemap[rawId] = id;
   let blocks = cs.blocks;
   if (!Array.isArray(blocks)) {
     blocks = (cs.items || []).map((it, bi) => ({
@@ -132,7 +169,7 @@ function normalizeCustomSection(cs, idx) {
     }
   } else {
     blocks = blocks.map((b, bi) => ({
-      id: b.id || `blk_${id}_${bi}`,
+      id: `blk_${id}_${bi}`,
       span: Math.max(1, Math.min(12, Number(b.span) || 12)),
       label: b.label || "",
       sublabel: b.sublabel || "",
@@ -146,7 +183,7 @@ function normalizeCustomSection(cs, idx) {
     title: cs.title || `Custom Section ${idx + 1}`,
     enabled: cs.enabled !== false,
     direction: cs.direction === "horizontal" ? "horizontal" : "vertical",
-    gridPreset: cs.gridPreset || "12",
+    gridPreset: GRID_PRESETS[cs.gridPreset] ? cs.gridPreset : "12",
     blocks
   };
 }
@@ -165,26 +202,81 @@ function syncSectionOrder(s) {
 }
 
 function normalizeStateShape(parsed) {
-  const s = { ...structuredClone(DEFAULT_STATE), ...parsed };
-  s.personal = { ...structuredClone(DEFAULT_STATE.personal), ...(parsed.personal || {}) };
+  const src = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  const s = { ...cloneData(DEFAULT_STATE), ...src };
+  s.layout = VALID_LAYOUTS.has(src.layout) ? src.layout : DEFAULT_STATE.layout;
+  s.paperSize = VALID_PAPERS.has(src.paperSize) ? src.paperSize : DEFAULT_STATE.paperSize;
+  s.personal = { ...cloneData(DEFAULT_STATE.personal), ...(src.personal && typeof src.personal === "object" ? src.personal : {}) };
+  s.personal.photo = sanitizePhotoDataUrl(s.personal.photo);
   s.personal.customFields = Array.isArray(s.personal.customFields) ? s.personal.customFields : [];
-  s.enabledSections = { ...DEFAULT_STATE.enabledSections, ...(parsed.enabledSections || {}) };
-  s.fileName = parsed.fileName || deriveFileName(s.personal.fullName);
-  s.volunteering = Array.isArray(parsed.volunteering) ? parsed.volunteering : [];
-  s.awards = Array.isArray(parsed.awards) ? parsed.awards : [];
-  s.courses = Array.isArray(parsed.courses) ? parsed.courses : [];
-  s.customSections = (Array.isArray(parsed.customSections) ? parsed.customSections : []).map(normalizeCustomSection);
-  s.languages = parsed.languages ?? "";
-  s.customOrder = !!parsed.customOrder;
+  s.enabledSections = { ...DEFAULT_STATE.enabledSections, ...(src.enabledSections && typeof src.enabledSections === "object" ? src.enabledSections : {}) };
+  s.fileName = typeof src.fileName === "string" && src.fileName ? src.fileName : deriveFileName(s.personal.fullName);
+  s.education = Array.isArray(src.education) ? src.education : cloneData(DEFAULT_STATE.education);
+  s.experience = Array.isArray(src.experience) ? src.experience : [];
+  s.projects = Array.isArray(src.projects) ? src.projects : cloneData(DEFAULT_STATE.projects);
+  s.leadership = Array.isArray(src.leadership) ? src.leadership : [];
+  s.volunteering = Array.isArray(src.volunteering) ? src.volunteering : [];
+  s.awards = Array.isArray(src.awards) ? src.awards : [];
+  s.courses = Array.isArray(src.courses) ? src.courses : [];
+  s.skills = Array.isArray(src.skills) ? src.skills : cloneData(DEFAULT_STATE.skills);
+  const usedIds = new Set();
+  const idRemap = {};
+  s.customSections = (Array.isArray(src.customSections) ? src.customSections : [])
+    .filter(cs => cs && typeof cs === "object")
+    .map((cs, i) => normalizeCustomSection(cs, i, usedIds, idRemap));
+  if (Array.isArray(s.sectionOrder)) {
+    s.sectionOrder = s.sectionOrder.map(k => (Object.prototype.hasOwnProperty.call(idRemap, k) ? idRemap[k] : k));
+  }
+  s.languages = typeof src.languages === "string" ? src.languages : "";
+  s.customOrder = !!src.customOrder;
   return syncSectionOrder(s);
 }
 
 let state = loadInitialState();
 let previewMode = "visual";
 let editCanvasMode = false;
+let previousStateSnapshot = null;
+let saveTimer = null;
+let previewTimer = null;
+let toastTimer = null;
+let storageWarned = false;
+let exportInFlight = false;
+let cachedPhotoData = "";
+let cachedPhotoBlobUrl = "";
 
 // Drag state (Editor-only!)
 let dragCtx = null; // { type: 'section', key } | { type: 'block', csIdx, blkIdx }
+
+function revokePhotoBlobUrl() {
+  if (cachedPhotoBlobUrl) {
+    try { URL.revokeObjectURL(cachedPhotoBlobUrl); } catch (e) {}
+    cachedPhotoBlobUrl = "";
+    cachedPhotoData = "";
+  }
+}
+
+function getSafePreviewPhotoSrc(rawPhoto) {
+  const clean = sanitizePhotoDataUrl(rawPhoto);
+  if (!clean) {
+    revokePhotoBlobUrl();
+    return "";
+  }
+  if (clean === cachedPhotoData && cachedPhotoBlobUrl) return cachedPhotoBlobUrl;
+  revokePhotoBlobUrl();
+  try {
+    const parts = clean.split(",");
+    const mimeMatch = parts[0].match(/^data:(image\/(?:jpeg|jpg|png|webp));base64$/i);
+    if (!mimeMatch) return clean;
+    const bin = atob(parts[1]);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    cachedPhotoBlobUrl = URL.createObjectURL(new Blob([arr], { type: mimeMatch[1] }));
+    cachedPhotoData = clean;
+    return cachedPhotoBlobUrl;
+  } catch (e) {
+    return clean;
+  }
+}
 
 function loadInitialState() {
   try {
@@ -194,7 +286,7 @@ function loadInitialState() {
       if (parsed && parsed.personal) return normalizeStateShape(parsed);
     }
   } catch (e) {}
-  return syncSectionOrder(structuredClone(DEFAULT_STATE));
+  return syncSectionOrder(cloneData(DEFAULT_STATE));
 }
 
 function deriveFileName(fullName) {
@@ -202,15 +294,115 @@ function deriveFileName(fullName) {
   return clean ? `CV-${clean}` : "CV-ATS";
 }
 
-function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+function flushSave() {
+  if (saveTimer) {
+    clearTimeout(saveTimer);
+    saveTimer = null;
+  }
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    storageWarned = false;
+  } catch (e) {
+    if (!storageWarned) {
+      storageWarned = true;
+      showToast("Penyimpanan otomatis browser penuh/diblokir - simpan lewat Save JSON!", 4500);
+    }
+  }
 }
 
-function showToast(msg) {
+function saveState(immediate = false) {
+  if (immediate) {
+    flushSave();
+    return;
+  }
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(flushSave, 350);
+}
+
+function schedulePreview() {
+  if (previewTimer) clearTimeout(previewTimer);
+  previewTimer = setTimeout(() => {
+    previewTimer = null;
+    renderPreview();
+  }, 70);
+}
+
+function showToast(msg, durationMs = 2400, withUndo = false) {
   const el = document.getElementById("toast");
-  el.textContent = msg;
+  if (!el) return;
+  if (toastTimer) clearTimeout(toastTimer);
+  el.textContent = "";
+  const span = document.createElement("span");
+  span.textContent = msg;
+  el.appendChild(span);
+  if (withUndo && previousStateSnapshot) {
+    const btn = document.createElement("button");
+    btn.className = "toast-undo";
+    btn.textContent = "Undo";
+    btn.onclick = () => undoLastReplace();
+    el.appendChild(btn);
+  }
   el.classList.add("show");
-  setTimeout(() => el.classList.remove("show"), 2100);
+  toastTimer = setTimeout(() => el.classList.remove("show"), durationMs);
+}
+
+function hasUserContent(s) {
+  if (!s) return false;
+  const p = s.personal || {};
+  if (["fullName", "headline", "location", "phone", "email", "linkedin", "github", "portfolio", "photo"].some(k => String(p[k] || "").trim())) return true;
+  if ((p.customFields || []).some(cf => String(cf.value || "").trim())) return true;
+  if (String(s.summary || "").trim() || String(s.languages || "").trim()) return true;
+  const listKeys = ["education", "experience", "projects", "leadership", "volunteering", "awards", "courses", "skills"];
+  for (const k of listKeys) {
+    for (const it of (s[k] || [])) {
+      for (const [fk, fv] of Object.entries(it || {})) {
+        if (Array.isArray(fv)) {
+          if (fv.some(x => typeof x === "string" ? x.trim() : (x && String(x.value || "").trim()))) return true;
+        } else if (typeof fv === "string" && fv.trim()) {
+          return true;
+        }
+      }
+    }
+  }
+  for (const cs of (s.customSections || [])) {
+    if ((cs.blocks || []).some(b => String(b.label || "").trim() || String(b.value || "").trim())) return true;
+  }
+  return false;
+}
+
+function undoLastReplace() {
+  if (!previousStateSnapshot) return;
+  state = normalizeStateShape(cloneData(previousStateSnapshot));
+  previousStateSnapshot = null;
+  saveState(true);
+  renderAll();
+  showToast("Perubahan sebelumnya dikembalikan");
+}
+
+function resetAllData() {
+  if (!confirm("Hapus seluruh data CV dan bersihkan draf dari browser ini? (Pastikan sudah Save JSON jika masih diperlukan.)")) return;
+  previousStateSnapshot = null;
+  revokePhotoBlobUrl();
+  if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+  if (previewTimer) { clearTimeout(previewTimer); previewTimer = null; }
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(SKIP_GUIDE_KEY);
+  } catch (e) {}
+  state = syncSectionOrder(cloneData(DEFAULT_STATE));
+  editCanvasMode = false;
+  renderAll();
+  showToast("Seluruh data lokal berhasil dihapus");
+}
+
+function openLegalModal() {
+  const el = document.getElementById("legal-backdrop");
+  if (el) el.classList.add("open");
+}
+
+function closeLegalModal() {
+  const el = document.getElementById("legal-backdrop");
+  if (el) el.classList.remove("open");
 }
 
 function esc(s) {
@@ -218,7 +410,8 @@ function esc(s) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 function setLayout(layout) {
@@ -376,7 +569,7 @@ function updateCustomSectionTitle(csIdx, val) {
   state.customSections[csIdx].title = normDash(val);
   saveState();
   renderToggles();
-  renderPreview();
+  schedulePreview();
 }
 
 function setCustomDirection(csIdx, dir) {
@@ -445,8 +638,12 @@ function updateGridBlockField(csIdx, blkIdx, field, val) {
   const b = state.customSections[csIdx].blocks[blkIdx];
   b[field] = field === "span" ? Number(val) : normDash(val);
   saveState();
-  if (field === "span") renderSections();
-  renderPreview();
+  if (field === "span") {
+    renderSections();
+    renderPreview();
+  } else {
+    schedulePreview();
+  }
 }
 
 function reorderGridBlock(csIdx, fromIdx, toIdx) {
@@ -471,7 +668,7 @@ function addCustomBlockAttr(csIdx, blkIdx) {
 function updateCustomBlockAttr(csIdx, blkIdx, attrIdx, key, val) {
   state.customSections[csIdx].blocks[blkIdx].extraFields[attrIdx][key] = normDash(val);
   saveState();
-  renderPreview();
+  schedulePreview();
 }
 
 function removeCustomBlockAttr(csIdx, blkIdx, attrIdx) {
@@ -493,7 +690,7 @@ function addContactAttr() {
 function updateContactAttr(idx, key, val) {
   state.personal.customFields[idx][key] = normDash(val);
   saveState();
-  renderPreview();
+  schedulePreview();
 }
 
 function removeContactAttr(idx) {
@@ -529,7 +726,7 @@ function addItemAttr(section, idx) {
 function updateItemAttr(section, idx, attrIdx, key, val) {
   state[section][idx].extraFields[attrIdx][key] = normDash(val);
   saveState();
-  renderPreview();
+  schedulePreview();
 }
 
 function removeItemAttr(section, idx, attrIdx) {
@@ -555,13 +752,13 @@ function renderExtraAttrsEditor(section, idx, attrs) {
 function updatePersonal(key, val) {
   state.personal[key] = normDash(val);
   saveState();
-  renderPreview();
+  schedulePreview();
 }
 
 function updateField(key, val) {
   state[key] = normDash(val);
   saveState();
-  renderPreview();
+  schedulePreview();
 }
 
 function addItem(section, silent = false) {
@@ -594,13 +791,13 @@ function removeItem(section, idx) {
 function updateListItem(section, idx, key, val) {
   state[section][idx][key] = normDash(val);
   saveState();
-  renderPreview();
+  schedulePreview();
 }
 
 function updateBullets(section, idx, key, text) {
   state[section][idx][key] = normDash(text).split("\n");
   saveState();
-  renderPreview();
+  schedulePreview();
 }
 
 function syncTopbar() {
@@ -620,23 +817,32 @@ function syncPhotoControls() {
   const btnDel = document.getElementById("btn-remove-photo");
   if (!row) return;
   row.classList.toggle("visible", state.layout === "id_photo");
-  const photo = (state.personal && state.personal.photo) || "";
-  if (photo) {
-    thumb.innerHTML = `<img src="${photo}" alt="Foto" />`;
+  const safeSrc = getSafePreviewPhotoSrc(state.personal && state.personal.photo);
+  thumb.textContent = "";
+  if (safeSrc) {
+    const img = document.createElement("img");
+    img.src = safeSrc;
+    img.alt = "Foto";
+    thumb.appendChild(img);
     btnDel.style.display = "inline-block";
   } else {
-    thumb.innerHTML = "3x4";
+    thumb.textContent = "3x4";
     btnDel.style.display = "none";
   }
 }
 
 function handlePhotoUpload(e) {
   const file = e.target.files[0];
+  e.target.value = "";
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    const img = new Image();
-    img.onload = () => {
+  if (file.size > 15 * 1024 * 1024) {
+    showToast("Ukuran foto terlalu besar (maksimal 15 MB)", 3500);
+    return;
+  }
+  const objUrl = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    try {
       const targetRatio = 0.78;
       const curRatio = img.width / img.height;
       let sx = 0, sy = 0, sw = img.width, sh = img.height;
@@ -654,21 +860,28 @@ function handlePhotoUpload(e) {
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
-      state.personal.photo = canvas.toDataURL("image/jpeg", 0.92);
-      saveState();
+      state.personal.photo = sanitizePhotoDataUrl(canvas.toDataURL("image/jpeg", 0.90));
+      saveState(true);
       syncPhotoControls();
       renderPreview();
       showToast("Foto profil dimuat");
-    };
-    img.src = reader.result;
+    } catch (err) {
+      showToast("Gagal memproses foto", 3200);
+    } finally {
+      URL.revokeObjectURL(objUrl);
+    }
   };
-  reader.readAsDataURL(file);
-  e.target.value = "";
+  img.onerror = () => {
+    URL.revokeObjectURL(objUrl);
+    showToast("Format foto tidak didukung (gunakan JPG, PNG, atau WebP)", 3500);
+  };
+  img.src = objUrl;
 }
 
 function removePhoto() {
   state.personal.photo = "";
-  saveState();
+  revokePhotoBlobUrl();
+  saveState(true);
   syncPhotoControls();
   renderPreview();
   showToast("Foto dihapus");
@@ -705,17 +918,18 @@ function renderPersonalInputs() {
 }
 
 function secCardShell(secKey, titleHtml, extraRightHtml, bodyHtml) {
+  const safeKey = esc(secKey);
   return `
-    <div class="card sec-card" data-sec-key="${secKey}">
+    <div class="card sec-card" data-sec-key="${safeKey}">
       <div class="card-head">
         <div class="card-head-left">
-          <span class="drag-handle" data-sec-handle="${secKey}" title="Drag untuk ubah urutan">⋮⋮</span>
+          <span class="drag-handle" data-sec-handle="${safeKey}" title="Drag untuk ubah urutan">⋮⋮</span>
           ${titleHtml}
         </div>
         <div class="card-head-actions">
           ${extraRightHtml}
-          <button class="icon-btn" title="Naik" onclick="moveSectionStep('${secKey}', -1)">↑</button>
-          <button class="icon-btn" title="Turun" onclick="moveSectionStep('${secKey}', 1)">↓</button>
+          <button class="icon-btn" title="Naik" onclick="moveSectionStep('${safeKey}', -1)">↑</button>
+          <button class="icon-btn" title="Turun" onclick="moveSectionStep('${safeKey}', 1)">↓</button>
         </div>
       </div>
       ${bodyHtml}
@@ -1146,8 +1360,9 @@ function buildVisualHtml() {
 
   let html = "";
   if (l === "id_photo") {
-    const photoBlock = p.photo
-      ? `<img class="id-photo-box" src="${p.photo}" alt="Foto Profil" />`
+    const safePhotoSrc = getSafePreviewPhotoSrc(p.photo);
+    const photoBlock = safePhotoSrc
+      ? `<img class="id-photo-box" src="${esc(safePhotoSrc)}" alt="Foto Profil" />`
       : `<div class="id-photo-placeholder" onclick="document.getElementById('photo-upload-input').click()">Upload<br/>Foto 3x4</div>`;
     const summaryInside = en.summary && (state.summary || "").trim()
       ? `<p class="cv-p" style="margin-top:3pt;" ${edAttr("summary", false)}>${esc(state.summary)}</p>`
@@ -1359,9 +1574,13 @@ function buildVisualHtml() {
     }
   }
 
-  return `<div class="paper-stage">
-    <div id="cv-paper" class="paper size-${sz} layout-${l} ${editCanvasMode ? "edit-mode" : ""}">${html}</div>
-    <div id="page-breaks-layer" class="page-breaks-layer"></div>
+  const safeSz = VALID_PAPERS.has(sz) ? sz : "A4";
+  const safeL = VALID_LAYOUTS.has(l) ? l : "classic";
+  return `<div class="paper-scaler" id="paper-scaler">
+    <div class="paper-stage" id="paper-stage">
+      <div id="cv-paper" class="paper size-${safeSz} layout-${safeL} ${editCanvasMode ? "edit-mode" : ""}">${html}</div>
+      <div id="page-breaks-layer" class="page-breaks-layer"></div>
+    </div>
   </div>`;
 }
 
@@ -1508,16 +1727,40 @@ function updatePageMetrics() {
     badge.className = "page-badge warn";
     badge.textContent = `${pageCount} Halaman (Lintas Halaman) - ${dims.label}`;
   }
+  updatePaperScale();
+}
+
+function updatePaperScale() {
+  const pane = document.querySelector(".preview-pane");
+  const scaler = document.getElementById("paper-scaler");
+  const stage = document.getElementById("paper-stage");
+  const paper = document.getElementById("cv-paper");
+  if (!pane || !scaler || !stage || !paper) return;
+  const dims = PAGE_DIMS[state.paperSize] || PAGE_DIMS.A4;
+  const availW = pane.clientWidth - 40;
+  const scale = availW > 240 && availW < dims.width ? Math.max(0.55, availW / dims.width) : 1;
+  if (scale < 1) {
+    stage.style.transform = `scale(${scale.toFixed(4)})`;
+    scaler.style.width = `${Math.round(dims.width * scale)}px`;
+    scaler.style.height = `${Math.round(paper.scrollHeight * scale)}px`;
+  } else {
+    stage.style.transform = "";
+    scaler.style.width = `${dims.width}px`;
+    scaler.style.height = "";
+  }
 }
 
 function setDeepPath(obj, segs, val) {
   let cur = obj;
   for (let i = 0; i < segs.length - 1; i++) {
+    if (FORBIDDEN_PATH_KEYS.has(segs[i])) return;
     const k = /^\d+$/.test(segs[i]) ? Number(segs[i]) : segs[i];
-    if (cur[k] === undefined) return;
+    if (!Object.prototype.hasOwnProperty.call(cur, k) || cur[k] == null) return;
     cur = cur[k];
   }
-  const last = /^\d+$/.test(segs[segs.length - 1]) ? Number(segs[segs.length - 1]) : segs[segs.length - 1];
+  const lastSeg = segs[segs.length - 1];
+  if (FORBIDDEN_PATH_KEYS.has(lastSeg)) return;
+  const last = /^\d+$/.test(lastSeg) ? Number(lastSeg) : lastSeg;
   cur[last] = val;
 }
 
@@ -1622,6 +1865,17 @@ function renderAll() {
 }
 
 async function exportFile(type) {
+  if (exportInFlight) return;
+  exportInFlight = true;
+  flushSave();
+  const btnPdf = document.getElementById("btn-export-pdf");
+  const btnDocx = document.getElementById("btn-export-docx");
+  const activeBtn = type === "pdf" ? btnPdf : btnDocx;
+  const prevLabel = activeBtn ? activeBtn.textContent : "";
+  if (btnPdf) btnPdf.disabled = true;
+  if (btnDocx) btnDocx.disabled = true;
+  if (activeBtn) activeBtn.textContent = type === "pdf" ? "Membuat PDF..." : "Membuat DOCX...";
+
   try {
     const payload = deepNormDashes({
       ...state,
@@ -1632,7 +1886,14 @@ async function exportFile(type) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) {
+      let detail = `HTTP ${res.status}`;
+      try {
+        const errObj = await res.json();
+        if (errObj && errObj.error) detail = errObj.error;
+      } catch (e) {}
+      throw new Error(detail);
+    }
     const blob = await res.blob();
     const disp = res.headers.get("Content-Disposition") || "";
     const match = disp.match(/filename="([^"]+)"/);
@@ -1647,11 +1908,20 @@ async function exportFile(type) {
     URL.revokeObjectURL(url);
     showToast(`Exported ${filename}`);
   } catch (err) {
-    showToast("Export gagal: " + err.message);
+    const msg = err && err.name === "TypeError"
+      ? "Server lokal tidak aktif - jalankan ulang start.bat"
+      : `Export gagal: ${err.message}`;
+    showToast(msg, 4200);
+  } finally {
+    exportInFlight = false;
+    if (btnPdf) btnPdf.disabled = false;
+    if (btnDocx) btnDocx.disabled = false;
+    if (activeBtn) activeBtn.textContent = prevLabel;
   }
 }
 
 function exportJson() {
+  flushSave();
   const cleanState = deepNormDashes(state);
   const rawName = (cleanState.fileName || deriveFileName(cleanState.personal.fullName)).replace(/\.json$/i, "");
   const safeName = rawName.replace(/[^A-Za-z0-9._ -]+/g, "-").trim() || "cv-data";
@@ -1667,26 +1937,34 @@ function exportJson() {
 
 function importJson(e) {
   const file = e.target.files[0];
+  e.target.value = "";
   if (!file) return;
+  if (file.size > 10 * 1024 * 1024) {
+    showToast("File JSON terlalu besar (maksimal 10 MB)", 3500);
+    return;
+  }
   const reader = new FileReader();
   reader.onload = () => {
     try {
       const parsed = deepNormDashes(JSON.parse(reader.result));
-      if (!parsed.personal) throw new Error();
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || !parsed.personal) throw new Error();
+      if (hasUserContent(state) && !confirm("Data CV saat ini akan diganti dengan file JSON yang dipilih. Lanjutkan?")) {
+        return;
+      }
+      previousStateSnapshot = cloneData(state);
       const loadedName = file.name.replace(/\.json$/i, "");
       state = normalizeStateShape({
         ...parsed,
         fileName: parsed.fileName || loadedName || deriveFileName(parsed.personal.fullName)
       });
-      saveState();
+      saveState(true);
       renderAll();
-      showToast(`Loaded ${file.name}`);
+      showToast(`Loaded ${file.name}`, 6500, true);
     } catch {
-      showToast("File JSON tidak valid");
+      showToast("File JSON tidak valid", 3200);
     }
   };
   reader.readAsText(file);
-  e.target.value = "";
 }
 
 document.addEventListener("copy", (e) => {
@@ -1747,8 +2025,12 @@ function applySelectedIndustry(withMockup) {
   if (!preset) return;
 
   if (withMockup) {
-    const m = deepNormDashes(structuredClone(preset.mockup));
-    const extras = deepNormDashes(structuredClone(preset.extraCustomSections || []));
+    if (hasUserContent(state) && !confirm("Data CV saat ini akan diganti dengan contoh mockup bidang ini. Lanjutkan?")) {
+      return;
+    }
+    previousStateSnapshot = cloneData(state);
+    const m = deepNormDashes(cloneData(preset.mockup));
+    const extras = deepNormDashes(cloneData(preset.extraCustomSections || []));
     state = normalizeStateShape({
       layout: preset.layout,
       paperSize: state.paperSize || "A4",
@@ -1769,16 +2051,16 @@ function applySelectedIndustry(withMockup) {
       skills: m.skills || [],
       languages: m.languages || ""
     });
-    saveState();
+    saveState(true);
     renderAll();
-    showToast(`Mockup ${preset.name} dimuat`);
+    showToast(`Mockup ${preset.name} dimuat`, 6500, true);
   } else {
     state.layout = preset.layout;
     state.enabledSections = { ...state.enabledSections, ...preset.enabledSections };
     const existingIds = new Set((state.customSections || []).map(c => c.id));
     for (const cs of (preset.extraCustomSections || [])) {
       if (!existingIds.has(cs.id)) {
-        state.customSections.push(normalizeCustomSection(structuredClone(cs), state.customSections.length));
+        state.customSections.push(normalizeCustomSection(cloneData(cs), state.customSections.length));
       } else {
         const found = state.customSections.find(c => c.id === cs.id);
         if (found) found.enabled = true;
@@ -1793,7 +2075,7 @@ function applySelectedIndustry(withMockup) {
     state.sectionOrder = [...preset.sectionOrder];
     state.customOrder = true;
     syncSectionOrder(state);
-    saveState();
+    saveState(true);
     renderAll();
     showToast(`Struktur ${preset.name} diterapkan`);
   }
@@ -1803,5 +2085,22 @@ document.addEventListener("click", (e) => {
   const box = document.getElementById("industry-box");
   if (box && !box.contains(e.target)) closeIndustryDropdown();
 });
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeLegalModal();
+});
+
+window.addEventListener("beforeunload", () => {
+  if (saveTimer) flushSave();
+  revokePhotoBlobUrl();
+});
+
+window.addEventListener("resize", () => updatePaperScale());
+if (typeof ResizeObserver === "function") {
+  const paneEl = document.querySelector(".preview-pane");
+  if (paneEl) {
+    new ResizeObserver(() => updatePaperScale()).observe(paneEl);
+  }
+}
 
 renderAll();

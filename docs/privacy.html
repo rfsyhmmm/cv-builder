@@ -1,9 +1,11 @@
 <!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later | Copyright (C) 2026 rfsyhmmm -->
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy &amp; Terms - ATS CV Builder</title>
+  <meta name="referrer" content="no-referrer" />
+  <title>Privacy Notice &amp; License - ATS CV Builder</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -30,8 +32,7 @@
     nav {
       position: sticky;
       top: 0;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.96);
       border-bottom: 1px solid var(--border);
       z-index: 10;
     }
@@ -126,7 +127,7 @@
       font-family: Consolas, monospace;
       font-size: 12.5px;
     }
-    .mit-box {
+    .license-box {
       background: var(--subtle);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -169,91 +170,84 @@
   </main>
 
   <script>
-    const AGPL_TEXT = `GNU Affero General Public License v3.0 (AGPL-3.0) - Copyright (c) 2026 rfsyhmmm
+    const AGPL_TEXT = `GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later) - Copyright (C) 2026 rfsyhmmm
 
 - Reuse & Copyleft (Sections 5 & 13): Anyone may freely use, modify, and redistribute this Software, PROVIDED that any distributed or network-hosted modified version is also released as open-source under GNU AGPLv3 with full corresponding source code.
+- Acceptance (Section 9): You are not required to accept this License in order to receive or run an unmodified copy of the Program.
 - Disclaimer of Warranty (Section 15): THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW. THE PROGRAM IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED.
 - Limitation of Liability (Section 16): IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW WILL ANY COPYRIGHT HOLDER OR CONTRIBUTOR BE LIABLE FOR ANY GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE USE OR INABILITY TO USE THE PROGRAM.`;
 
     const PAGES = {
       id: {
         back: "&larr; Kembali ke Beranda",
-        foot: 'Dokumen resmi juga tersedia di repositori: <a href="https://github.com/rfsyhmmm/cv-builder/blob/main/PRIVACY.md" target="_blank">PRIVACY.md</a> &middot; <a href="https://github.com/rfsyhmmm/cv-builder/blob/main/LICENSE" target="_blank">GNU AGPLv3 LICENSE</a>',
+        foot: 'Dokumen resmi juga tersedia di repositori: <a href="https://github.com/rfsyhmmm/cv-builder/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md</a> &middot; <a href="https://github.com/rfsyhmmm/cv-builder/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU AGPLv3</a> &middot; <a href="https://github.com/rfsyhmmm/cv-builder/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>',
         html: `
-          <h1>Kebijakan Privasi, Ketentuan Penggunaan &amp; Penafian</h1>
+          <h1>Pemberitahuan Privasi, Penafian &amp; Lisensi</h1>
           <div class="meta">Terakhir diperbarui: 30 Desember 2026 &middot; Proyek: ATS CV Builder (<code>rfsyhmmm/cv-builder</code>)</div>
 
           <div class="notice">
-            <strong>Persetujuan Penggunaan:</strong> Dengan mengunduh, mengekstrak, memasang, mengakses, atau menjalankan ATS CV Builder ("Perangkat Lunak"), Anda menyatakan telah membaca, memahami, dan menyetujui seluruh Kebijakan Privasi, Ketentuan Penggunaan, Batasan Tanggung Jawab, serta Lisensi GNU AGPLv3 di bawah ini. Jika tidak setuju, harap hentikan penggunaan dan hapus Perangkat Lunak dari perangkat Anda.
+            <strong>Ringkasan Hukum (GNU AGPLv3 Pasal 7 &amp; 9):</strong> Anda tidak perlu menandatangani persetujuan lisensi sekadar untuk menjalankan salinan asli aplikasi ini. Modifikasi, distribusi ulang, atau penyediaan layanan online tunduk pada Lisensi GNU AGPLv3. Aplikasi disediakan <strong>"Sebagaimana Adanya" (AS-IS)</strong> tanpa garansi apa pun (Pasal 15 &amp; 16).
           </div>
 
-          <h2>1. Kebijakan Privasi (Nol Pengumpulan Data CV)</h2>
+          <h2>1. Privasi &amp; Peran Pengendali Data (UU PDP / GDPR)</h2>
           <ul>
-            <li><strong>100% Lokal &amp; Offline:</strong> Seluruh data pribadi, isi CV, foto profil, cadangan JSON, dan hasil ekspor PDF/DOCX diproses sepenuhnya di komputer Anda sendiri melalui server lokal (<code>127.0.0.1</code>). Pembuat proyek tidak memiliki akses serta tidak pernah mengumpulkan, mengirim, menyimpan, atau menjual data CV Anda.</li>
-            <li><strong>Penyimpanan Lokal Browser (<code>localStorage</code>):</strong> Draf sementara dan preferensi panduan hanya disimpan di browser lokal Anda (origin <code>127.0.0.1</code>) dan dapat dihapus kapan saja melalui pengaturan browser.</li>
-            <li><strong>Tanpa Telemetri di Aplikasi:</strong> Aplikasi lokal (<code>app.py</code> dan <code>static/*</code>) bebas SDK analitik, bebas pelacak, dan tidak melakukan koneksi keluar membawa data pribadi.</li>
-            <li><strong>Layanan Pihak Ketiga (Khusus Distribusi):</strong> GitHub / GitHub Pages (hosting kode, rilis ZIP, penghitung unduhan agregat, stars) dan PyPI (unduhan 4 paket open-source ke <code>.venv</code> dengan <code>--no-cache-dir</code> pada setup pertama) beroperasi di bawah kebijakan privasi masing-masing penyedia.</li>
+            <li><strong>100% Lokal &amp; Offline:</strong> Seluruh isi CV, foto profil, cadangan JSON, dan hasil ekspor PDF/DOCX diproses sepenuhnya di perangkat Anda sendiri melalui <code>127.0.0.1</code>. Pembuat proyek tidak memiliki akses dan tidak pernah mengumpulkan, mengirim, atau menjual data CV Anda.</li>
+            <li><strong>Pemisahan Pengendali Data (UU PDP Pasal 2):</strong> Pembuat proyek bukan Pengendali Data Pribadi maupun Prosesor Data Pribadi atas CV lokal Anda; kendali penuh ada di perangkat Anda. Pihak ketiga yang meng-hosting versi modifikasi secara online bertanggung jawab penuh sebagai Pengendali Data atas layanannya sendiri.</li>
+            <li><strong>Penyimpanan Browser (<code>localStorage</code>) &amp; Hapus 1-Klik:</strong> Draf sementara disimpan lokal pada origin <code>127.0.0.1</code> dan dapat dihapus seketika melalui tombol <strong>Reset / Hapus Data Lokal</strong> di dalam aplikasi.</li>
+            <li><strong>Tanpa Telemetri &amp; Hapus EXIF:</strong> Aplikasi lokal (<code>app.py</code> &amp; <code>static/*</code>) bebas pelacak dan bebas koneksi keluar. Metadata EXIF/GPS foto profil otomatis dihapus saat ekspor.</li>
+            <li><strong>Infrastruktur Pihak Ketiga (Di Luar Aplikasi Lokal):</strong> GitHub / GitHub Pages (<code>github.com</code>, <code>github.io</code>, <code>api.github.com</code>), Shields.io (<code>img.shields.io</code> di README), dan PyPI (unduhan 4 paket ke <code>.venv</code> dengan <code>--no-cache-dir</code> saat setup pertama) beroperasi di bawah kebijakan masing-masing. Analitik GoatCounter saat ini <strong>nonaktif secara default</strong>.</li>
           </ul>
 
-          <h2>2. Ketentuan Penggunaan &amp; Tanggung Jawab Pengguna</h2>
+          <h2>2. Tanggung Jawab Pengguna</h2>
           <ul>
-            <li><strong>Verifikasi Sumber Resmi:</strong> Pastikan Anda hanya mengunduh dari repositori resmi <code>github.com/rfsyhmmm/cv-builder</code>. Pengelola tidak bertanggung jawab atas versi modifikasi dari pihak ketiga.</li>
-            <li><strong>Cadangan &amp; Pemeriksaan Mandiri:</strong> Anda bertanggung jawab penuh menyimpan backup file <code>.json</code>/<code>.pdf</code>/<code>.docx</code> serta memeriksa akurasi isi, format, dan privasi dokumen sebelum mengirimkannya ke rekruter atau pihak mana pun.</li>
-            <li><strong>Keamanan Perangkat Lokal:</strong> Menjalankan skrip lokal (<code>start.bat</code>, <code>start.sh</code>, <code>uninstall.bat</code>, <code>uninstall.sh</code>) serta menjaga instalasi Python, antivirus, dan sistem operasi perangkat sepenuhnya merupakan tanggung jawab Anda sendiri.</li>
-            <li><strong>Penggunaan Sah:</strong> Dilarang menggunakan Perangkat Lunak untuk membuat dokumen palsu, kredensial fiktif, atau tujuan yang melanggar hukum.</li>
+            <li><strong>Verifikasi Sumber Resmi:</strong> Unduh hanya dari <code>github.com/rfsyhmmm/cv-builder/releases</code> dan cocokkan checksum SHA-256 pada halaman rilis.</li>
+            <li><strong>Cadangan &amp; Pemeriksaan Mandiri:</strong> Anda bertanggung jawab penuh menyimpan cadangan <code>.json</code>/<code>.pdf</code>/<code>.docx</code> serta memeriksa akurasi, format, privasi, dan keabsahan dokumen sebelum dikirimkan.</li>
+            <li><strong>Keamanan Perangkat Lokal:</strong> Menjaga Python, antivirus, sistem operasi, dan hanya mengimpor file <code>.json</code> dari sumber tepercaya menjadi tanggung jawab Anda sendiri.</li>
           </ul>
 
-          <h2>3. Penafian Garansi ("Sebagaimana Adanya" / AS-IS) &amp; Tanpa Jaminan Rekrutmen</h2>
-          <p>Perangkat Lunak disediakan secara gratis <strong>"SEBAGAIMANA ADANYA" (AS-IS)</strong> tanpa garansi tersurat maupun tersirat (termasuk bebas error, kelayakan pakai, atau kesesuaian tujuan tertentu).</p>
-          <p>Meskipun tata letak dirancang mengikuti praktik umum ramah ATS, setiap perusahaan memakai mesin ATS dan kriteria penilaian berbeda. Pembuat proyek <strong>tidak menjamin</strong> CV Anda pasti lolos seluruh sistem ATS, memperoleh panggilan wawancara, atau diterima bekerja.</p>
+          <h2>3. Tanpa Garansi ("AS-IS") &amp; Batasan Tanggung Jawab</h2>
+          <p>Sesuai GNU AGPLv3 Pasal 15 &amp; 16, Perangkat Lunak disediakan gratis <strong>"SEBAGAIMANA ADANYA" (AS-IS)</strong> tanpa garansi apa pun dan <strong>tanpa jaminan</strong> pasti lolos seluruh sistem ATS atau diterima kerja.</p>
+          <p>Sejauh diizinkan maksimal oleh hukum yang berlaku, pembuat, pemegang hak cipta, maupun kontributor <strong>tidak bertanggung jawab atas segala kerugian langsung, tidak langsung, insidental, khusus, konsekuensial, maupun punitif</strong> (termasuk kehilangan data/file, hilangnya peluang kerja, atau gangguan perangkat) yang timbul dari penggunaan atau penghapusan Perangkat Lunak ini.</p>
 
-          <h2>4. Batasan Tanggung Jawab (Limitation of Liability)</h2>
-          <p>Sejauh diizinkan secara maksimal oleh hukum yang berlaku, <strong>pembuat, pemegang hak cipta, maupun kontributor tidak bertanggung jawab atas segala kerugian langsung, tidak langsung, insidental, khusus, konsekuensial, maupun punitif</strong> - termasuk kehilangan data/file, hilangnya peluang kerja/bisnis, gangguan perangkat atau konfigurasi komputer, maupun kerugian materiil/immateriil lainnya - yang timbul dari pengunduhan, pemasangan, penggunaan, penghapusan (uninstall), atau ketergantungan pada Perangkat Lunak dan hasil ekspornya.</p>
-          <p>Satu-satunya upaya penyelesaian apabila Anda tidak puas adalah berhenti menggunakan Perangkat Lunak dan menghapus foldernya dari perangkat Anda.</p>
-
-          <h2>5. Lisensi Open-Source GNU AGPLv3 (Strong Copyleft)</h2>
-          <p>Siapa saja bebas memakai dan memodifikasi kode sumber ini, dengan kewajiban <strong>meng-open-source-kan seluruh hasil modifikasi</strong> di bawah lisensi GNU AGPLv3 yang sama (termasuk jika di-hosting ulang sebagai layanan web/SaaS). Baca teks penuh di <a href="https://github.com/rfsyhmmm/cv-builder/blob/main/LICENSE" target="_blank">LICENSE</a>.</p>
-          <div class="mit-box">${AGPL_TEXT}</div>
+          <h2>4. Lisensi Open-Source GNU AGPLv3 &amp; Kontak</h2>
+          <p>Siapa saja bebas memakai dan memodifikasi kode sumber ini, dengan kewajiban <strong>meng-open-source-kan seluruh hasil modifikasi</strong> di bawah GNU AGPLv3 yang sama (termasuk versi web/online). Teks lengkap tersedia di <a href="https://github.com/rfsyhmmm/cv-builder/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>. Pertanyaan privasi/keamanan dapat disampaikan lewat <a href="https://github.com/rfsyhmmm/cv-builder/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> atau <a href="https://github.com/rfsyhmmm/cv-builder/security" target="_blank" rel="noopener noreferrer">Security Advisories</a>.</p>
+          <div class="license-box">${AGPL_TEXT}</div>
         `
       },
       en: {
         back: "&larr; Back to Home",
-        foot: 'Official copies are also in the repository: <a href="https://github.com/rfsyhmmm/cv-builder/blob/main/PRIVACY.md" target="_blank">PRIVACY.md</a> &middot; <a href="https://github.com/rfsyhmmm/cv-builder/blob/main/LICENSE" target="_blank">GNU AGPLv3 LICENSE</a>',
+        foot: 'Official copies in the repository: <a href="https://github.com/rfsyhmmm/cv-builder/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md</a> &middot; <a href="https://github.com/rfsyhmmm/cv-builder/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU AGPLv3</a> &middot; <a href="https://github.com/rfsyhmmm/cv-builder/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>',
         html: `
-          <h1>Privacy Policy, Terms of Use &amp; Disclaimer</h1>
+          <h1>Privacy Notice, Disclaimer &amp; License</h1>
           <div class="meta">Last updated: December 30, 2026 &middot; Project: ATS CV Builder (<code>rfsyhmmm/cv-builder</code>)</div>
 
           <div class="notice">
-            <strong>Acceptance of Terms:</strong> By downloading, extracting, installing, accessing, or running ATS CV Builder ("the Software"), you acknowledge that you have read, understood, and agreed to this Privacy Policy, Terms of Use, Limitation of Liability, and the GNU AGPLv3 License below. If you disagree, please stop using and delete the Software from your device immediately.
+            <strong>Legal Summary (GNU AGPLv3 Sections 7 &amp; 9):</strong> You are not required to accept the license merely to run an unmodified copy of this app. Modifying, redistributing, or hosting it over a network is governed by GNU AGPLv3. The Software is provided <strong>"AS IS"</strong> without warranty of any kind (Sections 15 &amp; 16).
           </div>
 
-          <h2>1. Privacy Policy (Zero Resume Data Collection)</h2>
+          <h2>1. Privacy &amp; Data Controller Separation (UU PDP / GDPR)</h2>
           <ul>
-            <li><strong>100% Local &amp; Offline Processing:</strong> All personal information, CV contents, profile photos, JSON backups, and exported PDF/DOCX documents are processed strictly on your own device via <code>127.0.0.1</code>. The author has zero access to and never collects, transmits, stores, or sells your resume data.</li>
-            <li><strong>Browser Local Storage (<code>localStorage</code>):</strong> Temporary drafts and tour preferences stay inside your local browser storage scoped to <code>127.0.0.1</code> and may be cleared anytime via browser settings.</li>
-            <li><strong>Zero Embedded Telemetry:</strong> The local application (<code>app.py</code> and <code>static/*</code>) contains no analytics SDKs, tracking pixels, or outbound personal data transfers.</li>
-            <li><strong>Third-Party Distribution Platforms:</strong> GitHub / GitHub Pages (code hosting, release ZIP downloads, aggregate download counters, stars) and PyPI (first-run installation of 4 open-source packages into a local <code>.venv</code> with <code>--no-cache-dir</code>) operate under their own respective privacy policies.</li>
+            <li><strong>100% Local &amp; Offline Processing:</strong> All CV contents, profile photos, JSON backups, and exported PDF/DOCX documents are processed strictly on your own machine via <code>127.0.0.1</code>. The author has zero access to and never collects, transmits, or sells your resume data.</li>
+            <li><strong>Data Controller Role:</strong> Because execution is strictly local, the project author is neither a Data Controller nor Data Processor for your local CV data. Anyone hosting a modified AGPLv3 version online assumes full Data Controller duties for their service.</li>
+            <li><strong>Browser Storage (<code>localStorage</code>) &amp; One-Click Erasure:</strong> Drafts remain strictly inside your local browser (<code>127.0.0.1</code>) and can be erased in one click using <strong>Reset / Hapus Data Lokal</strong> inside the app.</li>
+            <li><strong>Zero Telemetry &amp; EXIF Stripping:</strong> The local app (<code>app.py</code> &amp; <code>static/*</code>) makes zero external requests. Uploaded portrait photos automatically strip EXIF/GPS metadata on export.</li>
+            <li><strong>Third-Party Infrastructure (Outside the Local App):</strong> GitHub / GitHub Pages (<code>github.com</code>, <code>github.io</code>, <code>api.github.com</code>), Shields.io (<code>img.shields.io</code> in READMEs), and PyPI (first-run installation of 4 packages into <code>.venv</code> with <code>--no-cache-dir</code>) operate under their own privacy policies. Optional GoatCounter analytics is <strong>disabled by default</strong>.</li>
           </ul>
 
-          <h2>2. Terms of Use &amp; User Responsibilities</h2>
+          <h2>2. User Responsibilities</h2>
           <ul>
-            <li><strong>Official Source Verification:</strong> You are responsible for downloading the Software solely from the official repository (<code>github.com/rfsyhmmm/cv-builder</code>). The maintainer is not liable for modified third-party copies.</li>
-            <li><strong>Backups &amp; Final Review:</strong> You are solely responsible for backing up your <code>.json</code>/<code>.pdf</code>/<code>.docx</code> files and verifying formatting, accuracy, and privacy before submitting documents to employers or third parties.</li>
-            <li><strong>Device &amp; Environment Security:</strong> Running local scripts (<code>start.bat</code>, <code>start.sh</code>, <code>uninstall.bat</code>, <code>uninstall.sh</code>) and maintaining Python, antivirus, OS security, and backups remain entirely your responsibility.</li>
-            <li><strong>Lawful Use:</strong> You agree not to use the Software to produce fraudulent credentials, falsified records, or unlawful content.</li>
+            <li><strong>Official Source Verification:</strong> Download only from <code>github.com/rfsyhmmm/cv-builder/releases</code> and verify the SHA-256 digest shown on the release asset.</li>
+            <li><strong>Backups &amp; Final Review:</strong> You are solely responsible for backing up your <code>.json</code>/<code>.pdf</code>/<code>.docx</code> files and verifying accuracy, formatting, privacy, and legality before submitting any document.</li>
+            <li><strong>Local Security:</strong> Maintaining Python, OS security, antivirus settings, and only importing trusted <code>.json</code> files remain your responsibility.</li>
           </ul>
 
-          <h2>3. No Warranty ("AS IS") &amp; No Hiring Guarantee</h2>
-          <p>The Software is provided free of charge <strong>"AS IS"</strong>, without warranty of any kind, express or implied, including merchantability, fitness for a particular purpose, error-free rendering, or non-infringement.</p>
-          <p>While layouts follow ATS-friendly standards, ATS parsers and hiring criteria differ across employers. The author makes <strong>no guarantee</strong> that using the Software will pass every ATS check, secure interviews, or result in employment.</p>
+          <h2>3. No Warranty ("AS IS") &amp; Limitation of Liability</h2>
+          <p>Under GNU AGPLv3 Sections 15 &amp; 16, the Software is provided free of charge <strong>"AS IS"</strong> without warranty of any kind and with <strong>no guarantee</strong> of passing every ATS system or securing employment.</p>
+          <p>To the maximum extent permitted by applicable law, the author, copyright holder, and contributors <strong>shall not be liable for any direct, indirect, incidental, special, consequential, or punitive damages</strong> (including loss of data or files, loss of opportunity, or device issues) arising from downloading, running, uninstalling, or relying on the Software.</p>
 
-          <h2>4. Limitation of Liability</h2>
-          <p>To the maximum extent permitted by applicable law, <strong>in no event shall the author, copyright holder, or contributors be liable for any direct, indirect, incidental, special, consequential, or punitive damages</strong> - including loss of data or files, loss of employment or business opportunity, device or configuration issues, or any other loss - arising out of downloading, installing, running, uninstalling, or relying on the Software or its exported outputs.</p>
-          <p>Your sole and exclusive remedy for dissatisfaction is to discontinue use and delete the application folder from your device.</p>
-
-          <h2>5. GNU AGPLv3 Open-Source License (Strong Copyleft)</h2>
-          <p>Anyone is free to reuse and modify this codebase, provided that <strong>all distributed or network-hosted modifications are released as open-source under GNU AGPLv3</strong> with full source code. Read the full license text in <a href="https://github.com/rfsyhmmm/cv-builder/blob/main/LICENSE" target="_blank">LICENSE</a>.</p>
-          <div class="mit-box">${AGPL_TEXT}</div>
+          <h2>4. GNU AGPLv3 Open-Source License &amp; Contact</h2>
+          <p>Anyone may reuse and modify this codebase, provided that <strong>all distributed or web-hosted modifications remain open-source under GNU AGPLv3</strong> with full source code. Full text: <a href="https://github.com/rfsyhmmm/cv-builder/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>. Contact via <a href="https://github.com/rfsyhmmm/cv-builder/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> or <a href="https://github.com/rfsyhmmm/cv-builder/security" target="_blank" rel="noopener noreferrer">Security Advisories</a>.</p>
+          <div class="license-box">${AGPL_TEXT}</div>
         `
       }
     };

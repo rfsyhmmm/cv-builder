@@ -129,8 +129,14 @@ Aplikasi ini 100% portabel dan **tidak pernah menulis apa pun ke Windows Registr
 <details>
 <summary><strong>Menjalankan Pengujian Otomatis</strong></summary>
 
+```powershell
+# Windows (memakai .venv lokal terisolasi)
+.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
 ```bash
-python tests/test_exports.py
+# macOS / Linux
+.venv/bin/python -m unittest discover -s tests -v
 ```
 
 </details>
@@ -156,9 +162,8 @@ Dropdown pencarian bawaan langsung menyesuaikan layout dan section khusus yang u
 
 ## Privasi & Ketentuan
 
-Dengan mengunduh, memasang, atau menjalankan perangkat lunak ini, Anda menyetujui [**Kebijakan Privasi & Ketentuan Penggunaan**](PRIVACY.md#bahasa-indonesia) ([versi web](https://rfsyhmmm.github.io/cv-builder/privacy.html?lang=id)) serta [**Lisensi GNU AGPLv3**](LICENSE):
+Baca lengkap di [**Pemberitahuan Privasi & Penafian**](PRIVACY.md#bahasa-indonesia) ([versi web](https://rfsyhmmm.github.io/cv-builder/privacy.html?lang=id)), [**Lisensi GNU AGPLv3**](LICENSE), [**Kebijakan Keamanan**](SECURITY.md), dan [**Panduan Kontribusi**](CONTRIBUTING.md):
 
-- **Open-Source Copyleft (GNU AGPLv3):** Bebas digunakan ulang dan dimodifikasi siapa saja, dengan syarat **seluruh hasil modifikasi (baik didistribusikan maupun di-hosting online) wajib tetap di-open-source-kan di bawah GNU AGPLv3** beserta kode sumber lengkapnya (Pasal 5 & 13).
-- **Nol Pengumpulan Data CV:** Seluruh data pribadi dan hasil ekspor diproses 100% lokal di perangkat Anda (`127.0.0.1`).
-- **Disediakan "Sebagaimana Adanya" (AS-IS, Pasal 15 & 16):** Gratis tanpa garansi apa pun dan tanpa jaminan kelulusan ATS atau penerimaan kerja.
-- **Batasan Tanggung Jawab:** Pembuat proyek tidak bertanggung jawab atas segala kerugian langsung maupun tidak langsung, kehilangan data, atau gangguan perangkat yang timbul dari penggunaan aplikasi. Pastikan selalu memeriksa sumber unduhan resmi dan menyimpan cadangan file CV Anda.
+- **Open-Source Copyleft (GNU AGPLv3):** Bebas digunakan ulang dan dimodifikasi siapa saja, dengan syarat **seluruh hasil modifikasi (baik didistribusikan maupun di-hosting online) wajib tetap di-open-source-kan di bawah GNU AGPLv3** beserta kode sumber lengkapnya (Pasal 5 & 13). Tidak diperlukan persetujuan klik sekadar untuk menjalankan salinan asli (Pasal 9).
+- **Nol Pengumpulan Data CV & Hapus 1-Klik:** Seluruh data pribadi dan hasil ekspor diproses 100% lokal di perangkat Anda (`127.0.0.1`), metadata EXIF/GPS foto dihapus saat ekspor, dan draf browser dapat dihapus kapan saja lewat tombol **Reset / Hapus Data Lokal**.
+- **Disediakan "Sebagaimana Adanya" (AS-IS, Pasal 15 & 16):** Gratis tanpa garansi apa pun dan tanpa jaminan kelulusan ATS atau penerimaan kerja. Pastikan selalu memeriksa checksum SHA-256 pada rilis resmi dan menyimpan cadangan file CV Anda.

@@ -129,8 +129,14 @@ This app is 100% portable and **never writes to Windows Registry, Startup, Syste
 <details>
 <summary><strong>Run Automated Test Suite</strong></summary>
 
+```powershell
+# Windows (uses the isolated local .venv)
+.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
 ```bash
-python tests/test_exports.py
+# macOS / Linux
+.venv/bin/python -m unittest discover -s tests -v
 ```
 
 </details>
@@ -156,9 +162,8 @@ Built-in searchable presets automatically configure relevant layouts and special
 
 ## Privacy & Legal
 
-By downloading, installing, or running this software, you agree to the [**Privacy Policy & Terms of Use**](PRIVACY.md) ([web version](https://rfsyhmmm.github.io/cv-builder/privacy.html?lang=en)) and the [**GNU AGPLv3 License**](LICENSE):
+See [**Privacy Notice & Disclaimer**](PRIVACY.md) ([web version](https://rfsyhmmm.github.io/cv-builder/privacy.html?lang=en)), [**GNU AGPLv3 License**](LICENSE), [**Security Policy**](SECURITY.md), and [**Contributing Guide**](CONTRIBUTING.md):
 
-- **Open-Source Copyleft (GNU AGPLv3):** Free for anyone to reuse and modify, provided that **all distributed or web-hosted modifications remain open-source under GNU AGPLv3** with full source code (Sections 5 & 13).
-- **Zero CV Data Collection:** All personal data and exported files remain strictly on your device (`127.0.0.1`).
-- **Provided "AS IS" (Sections 15 & 16):** Distributed free of charge without warranty of any kind and with no guarantee of specific ATS or hiring outcomes.
-- **Limitation of Liability:** The author and copyright holder are not liable for any direct or indirect damages, data loss, or device issues arising from use of the software. Always verify downloaded sources and back up your CV files.
+- **Open-Source Copyleft (GNU AGPLv3):** Free for anyone to reuse and modify, provided that **all distributed or web-hosted modifications remain open-source under GNU AGPLv3** with full source code (Sections 5 & 13). You do not need to sign a clickwrap agreement merely to run an unmodified copy (Section 9).
+- **Zero CV Data Collection & One-Click Erasure:** All personal data and exported files remain strictly on your device (`127.0.0.1`), EXIF/GPS photo metadata is stripped on export, and local browser drafts can be wiped anytime via **Reset / Hapus Data Lokal**.
+- **Provided "AS IS" (Sections 15 & 16):** Distributed free of charge without warranty of any kind and with no guarantee of specific ATS or hiring outcomes. Always verify release SHA-256 digests and back up your CV files.
