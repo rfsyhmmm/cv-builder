@@ -114,6 +114,17 @@ chmod +x start.sh
 </details>
 
 <details>
+<summary><strong>Uninstall / Pembersihan Total</strong></summary>
+
+Aplikasi ini 100% portabel dan **tidak pernah menulis apa pun ke Windows Registry, Startup, System PATH, Python global, maupun cache pip** (`--no-cache-dir`).
+
+1. Tutup jendela aplikasi yang sedang berjalan.
+2. *(Opsional)* Klik dua kali **`uninstall.bat`** (Windows) atau jalankan `./uninstall.sh` (macOS/Linux) untuk membersihkan `.venv` dan `__pycache__` lokal tanpa menyentuh file CV Anda maupun konfigurasi sistem.
+3. Hapus folder `cv-builder` seperti biasa (klik kanan -> Delete).
+
+</details>
+
+<details>
 <summary><strong>Menjalankan Pengujian Otomatis</strong></summary>
 
 ```bash

@@ -24,7 +24,7 @@ if not exist ".venv\Scripts\python.exe" (
 ".venv\Scripts\python.exe" -c "import flask, reportlab, docx, PIL" >nul 2>&1
 if errorlevel 1 (
     echo Memasang paket lokal di dalam folder aplikasi ^(hanya sekali^)...
-    ".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r requirements.txt
+    ".venv\Scripts\python.exe" -m pip install --no-cache-dir --disable-pip-version-check -r requirements.txt
     if errorlevel 1 (
         echo [ERROR] Gagal memasang paket. Pastikan koneksi internet aktif saat setup pertama.
         pause

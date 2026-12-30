@@ -14,7 +14,7 @@ fi
 
 if ! .venv/bin/python -c "import flask, reportlab, docx, PIL" >/dev/null 2>&1; then
   echo "Memasang paket lokal di dalam folder aplikasi (hanya sekali)..."
-  .venv/bin/python -m pip install --disable-pip-version-check -r requirements.txt
+  .venv/bin/python -m pip install --no-cache-dir --disable-pip-version-check -r requirements.txt
 fi
 
 echo "Menjalankan ATS CV Builder secara lokal (127.0.0.1)..."

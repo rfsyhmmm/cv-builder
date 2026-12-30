@@ -114,6 +114,17 @@ chmod +x start.sh
 </details>
 
 <details>
+<summary><strong>Uninstall / Clean Removal</strong></summary>
+
+This app is 100% portable and **never writes to Windows Registry, Startup, System PATH, global Python, or pip cache** (`--no-cache-dir`).
+
+1. Close the running app window.
+2. *(Optional)* Double-click **`uninstall.bat`** (Windows) or run `./uninstall.sh` (macOS/Linux) to cleanly remove the local `.venv` and `__pycache__` folders without touching your saved CV files or system configuration.
+3. Delete the `cv-builder` folder (Send to Recycle Bin / Move to Trash).
+
+</details>
+
+<details>
 <summary><strong>Run Automated Test Suite</strong></summary>
 
 ```bash
