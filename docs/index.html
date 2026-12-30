@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CV Builder - Offline ATS Resume &amp; CV Builder</title>
+  <!-- Optional Pageview & Download Analytics (Privacy-Friendly, No Cookies):
+       1. Create a free account at https://www.goatcounter.com
+       2. Replace YOUR-SITE below and uncomment this single line:
+  <script data-goatcounter="https://YOUR-SITE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  -->
   <style>
     :root {
       --bg: #f8fafc;
@@ -132,6 +137,43 @@
     }
     .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
     .hero-note { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+
+    .stats-bar {
+      margin: 18px auto 0;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .stat-pill strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .sec-box {
+      margin-top: 14px;
+      background: var(--green-soft);
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 13.5px;
+      color: #065f46;
+    }
+    .sec-box strong { color: #064e3b; }
+    .sec-box ul { margin: 8px 0 0; padding-left: 18px; }
+    .sec-box li { margin-bottom: 4px; }
 
     /* Interactive Screenshot Showcase Tabs */
     .showcase-wrap { margin: 28px auto 0; max-width: 980px; }
@@ -289,7 +331,7 @@
           <button id="lang-id" class="active" onclick="setLang('id')">ID</button>
           <button id="lang-en" onclick="setLang('en')">EN</button>
         </div>
-        <a class="btn btn-primary btn-sm" href="https://github.com/rfsyhmmm/cv-builder/archive/refs/heads/main.zip" data-i18n="nav_download">Download ZIP</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/rfsyhmmm/cv-builder/releases/latest/download/cv-builder-v1.0.0.zip" onclick="trackDownload()" data-i18n="nav_download">Download ZIP</a>
       </div>
     </div>
   </nav>
@@ -302,10 +344,15 @@
         Aplikasi CV Builder lokal dengan 5 layout standar internasional &amp; Indonesia, 10 preset bidang pekerjaan, editor grid 12-kolom, serta ekspor PDF Searchable dan Word (.docx) murni.
       </p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="https://github.com/rfsyhmmm/cv-builder/archive/refs/heads/main.zip" data-i18n="cta_download">Download Aplikasi (.zip)</a>
+        <a class="btn btn-primary" href="https://github.com/rfsyhmmm/cv-builder/releases/latest/download/cv-builder-v1.0.0.zip" onclick="trackDownload()" data-i18n="cta_download">Download Aplikasi (.zip)</a>
         <a class="btn" href="https://github.com/rfsyhmmm/cv-builder" target="_blank" data-i18n="cta_repo">Lihat di GitHub</a>
       </div>
       <div class="hero-note" data-i18n="hero_note">Berjalan 100% di komputer Anda sendiri - data CV tidak pernah diunggah ke server mana pun.</div>
+      <div class="stats-bar" aria-label="Repository stats">
+        <div class="stat-pill"><span data-i18n="stat_dl_label">Total Unduhan:</span> <strong id="stat-downloads">-</strong></div>
+        <div class="stat-pill"><span data-i18n="stat_star_label">GitHub Stars:</span> <strong id="stat-stars">-</strong></div>
+        <div class="stat-pill"><span data-i18n="stat_ver_label">Rilis Terbaru:</span> <strong id="stat-version">v1.0.0</strong></div>
+      </div>
 
       <div id="preview" class="showcase-wrap">
         <div class="tab-bar">
@@ -352,6 +399,8 @@
 chmod +x start.sh
 ./start.sh</div>
       </div>
+
+      <div class="sec-box" data-i18n="sec_note"></div>
     </div>
   </section>
 
@@ -450,6 +499,9 @@ chmod +x start.sh
         cta_download: "Download Aplikasi (.zip)",
         cta_repo: "Lihat di GitHub",
         hero_note: "Berjalan 100% di komputer Anda sendiri - data CV tidak pernah diunggah ke server mana pun.",
+        stat_dl_label: "Total Unduhan:",
+        stat_star_label: "GitHub Stars:",
+        stat_ver_label: "Rilis Terbaru:",
         tab_main: "Editor & Preview A4",
         tab_grid: "Custom Grid (4|4|4)",
         tab_guide: "Panduan Interaktif (?)",
@@ -458,10 +510,11 @@ chmod +x start.sh
         s1_title: "Unduh & Ekstrak ZIP",
         s1_desc: "Klik tombol <strong>Download Aplikasi (.zip)</strong> di atas, lalu klik kanan file hasil unduhan dan pilih <strong>Extract All</strong>.",
         s2_title: "Klik Dua Kali <code>start.bat</code>",
-        s2_desc: "Buka folder hasil ekstrak lalu klik dua kali <code>start.bat</code> (Windows). Dependensi Python otomatis terpasang pada pembukaan pertama.",
+        s2_desc: "Buka folder hasil ekstrak lalu klik dua kali <code>start.bat</code> (Windows). Dependensi Python otomatis terpasang ke <code>.venv</code> terisolasi pada pembukaan pertama.",
         s3_title: "Isi CV & Export PDF / DOCX",
         s3_desc: "Browser otomatis membuka <code>http://127.0.0.1:8788</code>. Pilih bidang, isi data, dan ekspor langsung ke PDF Searchable atau DOCX.",
         prereq: '<strong>Prasyarat:</strong> Pastikan <strong>Python 3.10+</strong> sudah terpasang (<a href="https://www.python.org/downloads/" target="_blank" style="color:var(--blue);">python.org/downloads</a> - centang <em>Add Python to PATH</em> saat instalasi).',
+        sec_note: '<strong>Catatan Keamanan untuk Pengguna Non-Developer:</strong><ul><li><code>start.bat</code> adalah file teks biasa - klik kanan lalu pilih <strong>Edit</strong> untuk memeriksa seluruh isinya sebelum dijalankan.</li><li>Paket Python dipasang di folder <code>.venv</code> terisolasi (tidak mengubah Python global) dan tidak pernah menutup aplikasi lain.</li><li>Server hanya aktif di <code>127.0.0.1</code> (localhost) dengan mode debug nonaktif, tanpa telemetri, dan tidak mengirim data ke internet.</li><li>Jika Windows SmartScreen muncul karena file belum memiliki sertifikat digital berbayar, klik <strong>More info -&gt; Run anyway</strong> setelah memastikan file diunduh dari GitHub resmi ini.</li></ul>',
         feat_title: "Fitur Utama",
         feat_sub: "Dirancang agar lolos mesin ATS sekaligus rapi secara visual.",
         f1_t: "5 Layout Formal",
@@ -492,6 +545,9 @@ chmod +x start.sh
         cta_download: "Download App (.zip)",
         cta_repo: "View on GitHub",
         hero_note: "Runs 100% on your own machine - your resume data is never uploaded to any server.",
+        stat_dl_label: "Total Downloads:",
+        stat_star_label: "GitHub Stars:",
+        stat_ver_label: "Latest Release:",
         tab_main: "Editor & A4 Preview",
         tab_grid: "Custom Grid (4|4|4)",
         tab_guide: "Interactive Guide (?)",
@@ -500,10 +556,11 @@ chmod +x start.sh
         s1_title: "Download & Extract ZIP",
         s1_desc: "Click <strong>Download App (.zip)</strong> above, then right-click the downloaded archive and select <strong>Extract All</strong>.",
         s2_title: "Double-Click <code>start.bat</code>",
-        s2_desc: "Open the extracted folder and double-click <code>start.bat</code> (Windows). Required Python packages install automatically on first run.",
+        s2_desc: "Open the extracted folder and double-click <code>start.bat</code> (Windows). Required Python packages install automatically inside an isolated <code>.venv</code> on first run.",
         s3_title: "Fill & Export PDF / DOCX",
         s3_desc: "Your browser opens <code>http://127.0.0.1:8788</code> automatically. Pick an industry preset, edit your CV, and export Searchable PDF or DOCX.",
         prereq: '<strong>Prerequisite:</strong> Install <strong>Python 3.10+</strong> (<a href="https://www.python.org/downloads/" target="_blank" style="color:var(--blue);">python.org/downloads</a> - check <em>Add Python to PATH</em> during setup).',
+        sec_note: '<strong>Security Note for Non-Developer Users:</strong><ul><li><code>start.bat</code> is plain text - right-click and choose <strong>Edit</strong> to inspect every single command before running it.</li><li>Dependencies install inside a local <code>.venv</code> folder (zero changes to your global Python) and never terminate other apps.</li><li>The server binds only to <code>127.0.0.1</code> (localhost) with debug mode off, zero telemetry, and zero outbound resume uploads.</li><li>Because the ZIP is unsigned, Windows SmartScreen may prompt on first run - click <strong>More info -&gt; Run anyway</strong> after verifying the download came from this official repository.</li></ul>',
         feat_title: "Key Features",
         feat_sub: "Engineered for ATS parser accuracy and crisp visual typography.",
         f1_t: "5 Formal Layouts",
@@ -549,7 +606,52 @@ chmod +x start.sh
       });
     }
 
+    function trackDownload() {
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === "function") {
+          window.goatcounter.count({ path: "download-zip", title: "Download CV Builder ZIP", event: true });
+        }
+      } catch (e) {}
+    }
+
+    async function loadGitHubStats() {
+      const repo = "rfsyhmmm/cv-builder";
+      try {
+        const [repoRes, relRes] = await Promise.all([
+          fetch("https://api.github.com/repos/" + repo),
+          fetch("https://api.github.com/repos/" + repo + "/releases")
+        ]);
+        if (repoRes.ok) {
+          const r = await repoRes.json();
+          if (typeof r.stargazers_count === "number") {
+            document.getElementById("stat-stars").textContent = r.stargazers_count.toLocaleString();
+          }
+        }
+        if (relRes.ok) {
+          const releases = await relRes.json();
+          if (Array.isArray(releases) && releases.length > 0) {
+            let totalDl = 0;
+            releases.forEach(rel => {
+              (rel.assets || []).forEach(a => {
+                totalDl += (a.download_count || 0);
+              });
+            });
+            document.getElementById("stat-downloads").textContent = totalDl.toLocaleString();
+            if (releases[0].tag_name) {
+              document.getElementById("stat-version").textContent = releases[0].tag_name;
+            }
+          } else {
+            document.getElementById("stat-downloads").textContent = "0";
+          }
+        }
+      } catch (e) {
+        document.getElementById("stat-downloads").textContent = "0";
+        document.getElementById("stat-stars").textContent = "0";
+      }
+    }
+
     setLang("id");
+    loadGitHubStats();
   </script>
 </body>
 </html>

@@ -6,6 +6,12 @@
 5 Layout Formal · 10 Preset Bidang Pekerjaan · Custom Grid 12-Kolom · Export PDF Searchable & DOCX Native
 
 <p>
+  <a href="https://github.com/rfsyhmmm/cv-builder/releases"><img src="https://img.shields.io/github/downloads/rfsyhmmm/cv-builder/total?style=flat-square&color=2563eb&label=Total%20Unduhan" alt="Total Unduhan" /></a>
+  <a href="https://github.com/rfsyhmmm/cv-builder/releases/latest"><img src="https://img.shields.io/github/v/release/rfsyhmmm/cv-builder?style=flat-square&color=059669&label=Rilis" alt="Rilis Terbaru" /></a>
+  <a href="https://github.com/rfsyhmmm/cv-builder/stargazers"><img src="https://img.shields.io/github/stars/rfsyhmmm/cv-builder?style=flat-square&color=0f172a&label=Stars" alt="Stars" /></a>
+</p>
+
+<p>
   <strong>Bahasa:</strong>
   <a href="README.md">English</a> · <code>Bahasa Indonesia</code>
 </p>
@@ -87,9 +93,11 @@ Setup hanya butuh **kurang dari 5 klik** - seluruh paket library terpasang otoma
 <details open>
 <summary><strong>Windows (3 Langkah - Disarankan)</strong></summary>
 
-1. Unduh ZIP repository: [**Download ZIP**](https://github.com/rfsyhmmm/cv-builder/archive/refs/heads/main.zip) lalu klik kanan **Extract All**.
-2. Buka folder hasil ekstrak dan klik dua kali **`start.bat`** *(pembukaan pertama otomatis memasang `flask`, `reportlab`, `python-docx`, dan `Pillow`)*.
+1. Unduh ZIP rilis resmi: [**Download ZIP Terbaru**](https://github.com/rfsyhmmm/cv-builder/releases/latest/download/cv-builder-v1.0.0.zip) lalu klik kanan **Extract All**.
+2. Buka folder hasil ekstrak dan klik dua kali **`start.bat`** *(otomatis membuat `.venv` terisolasi di dalam folder aplikasi dan memasang paket pada pembukaan pertama)*.
 3. Browser otomatis membuka **`http://127.0.0.1:8788`**.
+
+> **Catatan Keamanan:** `start.bat` adalah skrip teks transparan yang bisa Anda periksa lewat Notepad sebelum dijalankan. Paket dipasang terisolasi di `.venv` lokal (tidak mengubah Python global) dan server hanya berjalan di `127.0.0.1` (localhost). Jika muncul peringatan Windows SmartScreen pada file unduhan baru, klik **More info -> Run anyway**.
 
 </details>
 

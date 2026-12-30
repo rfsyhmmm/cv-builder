@@ -6,6 +6,12 @@
 5 Formal Layouts · 10 Industry Presets · Custom 12-Column Grid · Searchable PDF & Native DOCX Export
 
 <p>
+  <a href="https://github.com/rfsyhmmm/cv-builder/releases"><img src="https://img.shields.io/github/downloads/rfsyhmmm/cv-builder/total?style=flat-square&color=2563eb&label=Downloads" alt="Downloads" /></a>
+  <a href="https://github.com/rfsyhmmm/cv-builder/releases/latest"><img src="https://img.shields.io/github/v/release/rfsyhmmm/cv-builder?style=flat-square&color=059669&label=Release" alt="Latest Release" /></a>
+  <a href="https://github.com/rfsyhmmm/cv-builder/stargazers"><img src="https://img.shields.io/github/stars/rfsyhmmm/cv-builder?style=flat-square&color=0f172a&label=Stars" alt="Stars" /></a>
+</p>
+
+<p>
   <strong>Language:</strong>
   <code>English</code> · <a href="README.id.md">Bahasa Indonesia</a>
 </p>
@@ -87,9 +93,11 @@ Setup takes **less than 5 clicks** - dependencies install automatically on first
 <details open>
 <summary><strong>Windows (3 Steps - Recommended)</strong></summary>
 
-1. Download the repository ZIP: [**Download ZIP**](https://github.com/rfsyhmmm/cv-builder/archive/refs/heads/main.zip) and **Extract All**.
-2. Open the extracted folder and double-click **`start.bat`** *(first run automatically installs `flask`, `reportlab`, `python-docx`, and `Pillow`)*.
+1. Download the official release ZIP: [**Download Latest ZIP**](https://github.com/rfsyhmmm/cv-builder/releases/latest/download/cv-builder-v1.0.0.zip) and **Extract All**.
+2. Open the extracted folder and double-click **`start.bat`** *(creates an isolated local `.venv` inside the folder and installs dependencies automatically on first run)*.
 3. Your browser opens **`http://127.0.0.1:8788`** automatically.
+
+> **Security Note:** `start.bat` is a plain-text script you can inspect in Notepad before running. It installs dependencies strictly inside a local `.venv` folder (zero changes to your global Python) and binds only to `127.0.0.1` (localhost). If Windows SmartScreen prompts on first download, click **More info -> Run anyway**.
 
 </details>
 

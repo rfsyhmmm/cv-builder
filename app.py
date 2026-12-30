@@ -1,5 +1,6 @@
 import os
 import re
+import socket
 import webbrowser
 from threading import Timer
 
@@ -24,6 +25,14 @@ def _safe_filename(custom_name: str, fallback_name: str, layout: str, ext: str) 
     if not base:
         base = "ATS-CV"
     return f"{base}-CV-{layout}.{ext}"
+
+
+def _pick_free_port(preferred: int = 8788, attempts: int = 12) -> int:
+    for port in range(preferred, preferred + attempts):
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            if s.connect_ex(("127.0.0.1", port)) != 0:
+                return port
+    return preferred
 
 
 @app.route("/")
@@ -71,9 +80,12 @@ def export_docx():
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("CV_BUILDER_PORT", "8788"))
+    dev_mode = os.environ.get("CV_BUILDER_DEBUG") == "1"
+    preferred_port = int(os.environ.get("CV_BUILDER_PORT", "8788"))
+    port = preferred_port if dev_mode else _pick_free_port(preferred_port)
     url = f"http://127.0.0.1:{port}"
-    print(f"ATS CV Builder berjalan di {url}")
+    print(f"ATS CV Builder berjalan secara lokal di {url}")
+    print("Tekan Ctrl+C atau tutup jendela ini untuk menghentikan aplikasi.")
     if os.environ.get("CV_BUILDER_NO_OPEN") != "1" and os.environ.get("WERKZEUG_RUN_MAIN") != "true":
-        Timer(1.0, lambda: webbrowser.open(url)).start()
-    app.run(host="127.0.0.1", port=port, debug=True, use_reloader=True)
+        Timer(0.9, lambda: webbrowser.open(url)).start()
+    app.run(host="127.0.0.1", port=port, debug=dev_mode, use_reloader=dev_mode)
