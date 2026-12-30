@@ -32,7 +32,7 @@ if errorlevel 1 (
     )
 )
 
-echo [INFO] Penggunaan aplikasi ini tunduk pada LICENSE ^(MIT^) dan PRIVACY.md ^(AS-IS / tanpa garansi^).
+echo [INFO] Penggunaan aplikasi ini tunduk pada LICENSE ^(GNU AGPLv3^) dan PRIVACY.md ^(AS-IS / tanpa garansi^).
 echo Menjalankan ATS CV Builder secara lokal ^(127.0.0.1^)...
 ".venv\Scripts\python.exe" app.py
 pause

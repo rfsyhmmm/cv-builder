@@ -9,7 +9,7 @@
   <a href="https://github.com/rfsyhmmm/cv-builder/releases"><img src="https://img.shields.io/github/downloads/rfsyhmmm/cv-builder/total?style=flat-square&color=2563eb&label=Total%20Unduhan" alt="Total Unduhan" /></a>
   <a href="https://github.com/rfsyhmmm/cv-builder/releases/latest"><img src="https://img.shields.io/github/v/release/rfsyhmmm/cv-builder?style=flat-square&color=059669&label=Rilis" alt="Rilis Terbaru" /></a>
   <a href="https://github.com/rfsyhmmm/cv-builder/stargazers"><img src="https://img.shields.io/github/stars/rfsyhmmm/cv-builder?style=flat-square&color=0f172a&label=Stars" alt="Stars" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Lisensi-MIT-475569?style=flat-square" alt="Lisensi MIT" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Lisensi-AGPL%20v3-475569?style=flat-square" alt="Lisensi GNU AGPLv3" /></a>
 </p>
 
 <p>
@@ -156,8 +156,9 @@ Dropdown pencarian bawaan langsung menyesuaikan layout dan section khusus yang u
 
 ## Privasi & Ketentuan
 
-Dengan mengunduh, memasang, atau menjalankan perangkat lunak ini, Anda menyetujui [**Kebijakan Privasi & Ketentuan Penggunaan**](PRIVACY.md#bahasa-indonesia) ([versi web](https://rfsyhmmm.github.io/cv-builder/privacy.html?lang=id)) serta [**Lisensi MIT**](LICENSE):
+Dengan mengunduh, memasang, atau menjalankan perangkat lunak ini, Anda menyetujui [**Kebijakan Privasi & Ketentuan Penggunaan**](PRIVACY.md#bahasa-indonesia) ([versi web](https://rfsyhmmm.github.io/cv-builder/privacy.html?lang=id)) serta [**Lisensi GNU AGPLv3**](LICENSE):
 
+- **Open-Source Copyleft (GNU AGPLv3):** Bebas digunakan ulang dan dimodifikasi siapa saja, dengan syarat **seluruh hasil modifikasi (baik didistribusikan maupun di-hosting online) wajib tetap di-open-source-kan di bawah GNU AGPLv3** beserta kode sumber lengkapnya (Pasal 5 & 13).
 - **Nol Pengumpulan Data CV:** Seluruh data pribadi dan hasil ekspor diproses 100% lokal di perangkat Anda (`127.0.0.1`).
-- **Disediakan "Sebagaimana Adanya" (AS-IS):** Gratis tanpa garansi apa pun dan tanpa jaminan kelulusan ATS atau penerimaan kerja.
+- **Disediakan "Sebagaimana Adanya" (AS-IS, Pasal 15 & 16):** Gratis tanpa garansi apa pun dan tanpa jaminan kelulusan ATS atau penerimaan kerja.
 - **Batasan Tanggung Jawab:** Pembuat proyek tidak bertanggung jawab atas segala kerugian langsung maupun tidak langsung, kehilangan data, atau gangguan perangkat yang timbul dari penggunaan aplikasi. Pastikan selalu memeriksa sumber unduhan resmi dan menyimpan cadangan file CV Anda.

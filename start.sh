@@ -17,6 +17,6 @@ if ! .venv/bin/python -c "import flask, reportlab, docx, PIL" >/dev/null 2>&1; t
   .venv/bin/python -m pip install --no-cache-dir --disable-pip-version-check -r requirements.txt
 fi
 
-echo "[INFO] Penggunaan aplikasi ini tunduk pada LICENSE (MIT) dan PRIVACY.md (AS-IS / tanpa garansi)."
+echo "[INFO] Penggunaan aplikasi ini tunduk pada LICENSE (GNU AGPLv3) dan PRIVACY.md (AS-IS / tanpa garansi)."
 echo "Menjalankan ATS CV Builder secara lokal (127.0.0.1)..."
 .venv/bin/python app.py

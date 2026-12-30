@@ -2,7 +2,7 @@
 
 **Last Updated / Terakhir Diperbarui:** December 30, 2026  
 **Project / Proyek:** ATS CV Builder (`rfsyhmmm/cv-builder`)  
-**License / Lisensi:** [MIT License](LICENSE)
+**License / Lisensi:** [GNU AGPLv3](LICENSE)
 
 > **Language:** [English](#english) · [Bahasa Indonesia](#bahasa-indonesia)
 
@@ -11,7 +11,7 @@
 <a id="english"></a>
 ## English
 
-By downloading, extracting, installing, accessing, or running **ATS CV Builder** ("the Software") or visiting its documentation pages, you confirm that you have read, understood, and agreed to this Privacy Policy, these Terms of Use, and the accompanying [MIT License](LICENSE). If you do not agree with any part of these terms, please stop using and delete the Software immediately.
+By downloading, extracting, installing, accessing, or running **ATS CV Builder** ("the Software") or visiting its documentation pages, you confirm that you have read, understood, and agreed to this Privacy Policy, these Terms of Use, and the accompanying [GNU AGPLv3 License](LICENSE). If you do not agree with any part of these terms, please stop using and delete the Software immediately.
 
 ### 1. Privacy Policy (Zero Data Collection by the Software)
 
@@ -41,8 +41,10 @@ By downloading, extracting, installing, accessing, or running **ATS CV Builder**
 ### 3. No Warranty ("AS IS") & No Hiring Guarantee
 
 1. **Provided "AS IS"**  
-   In accordance with the [MIT License](LICENSE), the Software is provided free of charge **"AS IS"**, without warranty of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, uninterrupted operation, error-free rendering, or non-infringement.
-2. **No Guarantee of ATS Screening or Employment Outcomes**  
+   In accordance with [GNU AGPLv3](LICENSE) (Sections 15 and 16), the Software is provided free of charge **"AS IS"**, without warranty of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, uninterrupted operation, error-free rendering, or non-infringement.
+2. **Open-Source Copyleft & Reuse Requirement**  
+   Anyone is free to use, study, modify, and redistribute the Software under [GNU AGPLv3](LICENSE). However, **any modified version that you distribute or host as a network/web service MUST also be released as open-source under GNU AGPLv3** with full corresponding source code (Sections 5 and 13), preventing closed-source proprietary lock-in.
+3. **No Guarantee of ATS Screening or Employment Outcomes**  
    Although layouts are engineered following widely recognized ATS-friendly practices, Applicant Tracking Systems vary across companies and vendors. The author makes **no guarantee** that using the Software will pass every ATS parser, generate interviews, or result in job offers.
 
 ### 4. Limitation of Liability & Release
@@ -60,7 +62,7 @@ This document may be updated periodically to reflect updates to the Software. Co
 <a id="bahasa-indonesia"></a>
 ## Bahasa Indonesia
 
-Dengan mengunduh, mengekstrak, memasang, mengakses, atau menjalankan **ATS CV Builder** ("Perangkat Lunak") maupun mengunjungi halaman dokumentasinya, Anda menyatakan telah membaca, memahami, dan menyetujui Kebijakan Privasi ini, Ketentuan Penggunaan, serta [Lisensi MIT](LICENSE) yang menyertainya. Jika Anda tidak menyetujui bagian mana pun dari ketentuan ini, harap hentikan penggunaan dan hapus Perangkat Lunak dari perangkat Anda.
+Dengan mengunduh, mengekstrak, memasang, mengakses, atau menjalankan **ATS CV Builder** ("Perangkat Lunak") maupun mengunjungi halaman dokumentasinya, Anda menyatakan telah membaca, memahami, dan menyetujui Kebijakan Privasi ini, Ketentuan Penggunaan, serta [Lisensi GNU AGPLv3](LICENSE) yang menyertainya. Jika Anda tidak menyetujui bagian mana pun dari ketentuan ini, harap hentikan penggunaan dan hapus Perangkat Lunak dari perangkat Anda.
 
 ### 1. Kebijakan Privasi (Nol Pengumpulan Data oleh Aplikasi)
 
@@ -90,8 +92,10 @@ Dengan mengunduh, mengekstrak, memasang, mengakses, atau menjalankan **ATS CV Bu
 ### 3. Penafian Garansi ("Sebagaimana Adanya" / AS-IS) & Tanpa Jaminan Rekrutmen
 
 1. **Disediakan "Sebagaimana Adanya" (AS-IS)**  
-   Sesuai dengan [Lisensi MIT](LICENSE), Perangkat Lunak ini disediakan secara gratis **"SEBAGAIMANA ADANYA" (AS-IS)** tanpa garansi apa pun, baik tersurat maupun tersirat, termasuk namun tidak terbatas pada garansi kelayakan pakai, kesesuaian untuk tujuan tertentu, operasi tanpa gangguan, bebas bug, atau bebas pelanggaran hak pihak ketiga.
-2. **Tanpa Jaminan Lolos ATS atau Diterima Kerja**  
+   Sesuai dengan [Lisensi GNU AGPLv3](LICENSE) (Pasal 15 dan 16), Perangkat Lunak ini disediakan secara gratis **"SEBAGAIMANA ADANYA" (AS-IS)** tanpa garansi apa pun, baik tersurat maupun tersirat, termasuk namun tidak terbatas pada garansi kelayakan pakai, kesesuaian untuk tujuan tertentu, operasi tanpa gangguan, bebas bug, atau bebas pelanggaran hak pihak ketiga.
+2. **Aturan Open-Source Copyleft (Wajib Terbuka untuk Modifikasi)**  
+   Siapa saja bebas menggunakan, mempelajari, memodifikasi, dan membagikan ulang Perangkat Lunak ini di bawah [GNU AGPLv3](LICENSE). Namun, **setiap hasil modifikasi yang didistribusikan ulang maupun di-hosting sebagai layanan web/online WAJIB tetap di-open-source-kan di bawah GNU AGPLv3** beserta kode sumber lengkapnya (Pasal 5 dan 13), sehingga tidak dapat diklaim atau dikunci menjadi produk tertutup.
+3. **Tanpa Jaminan Lolos ATS atau Diterima Kerja**  
    Meskipun layout dirancang mengikuti praktik umum yang ramah ATS, setiap perusahaan menggunakan sistem ATS dan kriteria seleksi yang berbeda-beda. Pembuat proyek **tidak memberikan jaminan** bahwa penggunaan Perangkat Lunak ini pasti meloloskan CV di semua mesin ATS, menghasilkan panggilan wawancara, atau menjamin penerimaan kerja.
 
 ### 4. Batasan Tanggung Jawab (Limitation of Liability)

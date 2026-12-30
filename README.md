@@ -9,7 +9,7 @@
   <a href="https://github.com/rfsyhmmm/cv-builder/releases"><img src="https://img.shields.io/github/downloads/rfsyhmmm/cv-builder/total?style=flat-square&color=2563eb&label=Downloads" alt="Downloads" /></a>
   <a href="https://github.com/rfsyhmmm/cv-builder/releases/latest"><img src="https://img.shields.io/github/v/release/rfsyhmmm/cv-builder?style=flat-square&color=059669&label=Release" alt="Latest Release" /></a>
   <a href="https://github.com/rfsyhmmm/cv-builder/stargazers"><img src="https://img.shields.io/github/stars/rfsyhmmm/cv-builder?style=flat-square&color=0f172a&label=Stars" alt="Stars" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" alt="MIT License" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL%20v3-475569?style=flat-square" alt="GNU AGPLv3 License" /></a>
 </p>
 
 <p>
@@ -156,8 +156,9 @@ Built-in searchable presets automatically configure relevant layouts and special
 
 ## Privacy & Legal
 
-By downloading, installing, or running this software, you agree to the [**Privacy Policy & Terms of Use**](PRIVACY.md) ([web version](https://rfsyhmmm.github.io/cv-builder/privacy.html?lang=en)) and the [**MIT License**](LICENSE):
+By downloading, installing, or running this software, you agree to the [**Privacy Policy & Terms of Use**](PRIVACY.md) ([web version](https://rfsyhmmm.github.io/cv-builder/privacy.html?lang=en)) and the [**GNU AGPLv3 License**](LICENSE):
 
+- **Open-Source Copyleft (GNU AGPLv3):** Free for anyone to reuse and modify, provided that **all distributed or web-hosted modifications remain open-source under GNU AGPLv3** with full source code (Sections 5 & 13).
 - **Zero CV Data Collection:** All personal data and exported files remain strictly on your device (`127.0.0.1`).
-- **Provided "AS IS":** Distributed free of charge without warranty of any kind and with no guarantee of specific ATS or hiring outcomes.
+- **Provided "AS IS" (Sections 15 & 16):** Distributed free of charge without warranty of any kind and with no guarantee of specific ATS or hiring outcomes.
 - **Limitation of Liability:** The author and copyright holder are not liable for any direct or indirect damages, data loss, or device issues arising from use of the software. Always verify downloaded sources and back up your CV files.
