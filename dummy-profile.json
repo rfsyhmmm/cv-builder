@@ -1,0 +1,179 @@
+{
+  "layout": "harvard",
+  "paperSize": "A4",
+  "fileName": "CV-Alex-Morgan",
+  "customOrder": false,
+  "sectionOrder": [
+    "summary",
+    "education",
+    "experience",
+    "volunteering",
+    "leadership",
+    "projects",
+    "awards",
+    "courses",
+    "cs_highlights",
+    "skills"
+  ],
+  "enabledSections": {
+    "summary": true,
+    "education": true,
+    "experience": true,
+    "projects": true,
+    "leadership": true,
+    "volunteering": false,
+    "awards": true,
+    "courses": true,
+    "skills": true
+  },
+  "personal": {
+    "fullName": "Alex Morgan",
+    "headline": "Software Engineering Undergraduate | Backend & Cloud Systems",
+    "location": "Jakarta, Indonesia (Open to Remote)",
+    "phone": "+62 811-0000-2048",
+    "email": "alex.morgan@example.com",
+    "linkedin": "linkedin.com/in/alexmorgan-dev",
+    "github": "github.com/alexmorgan-dev",
+    "portfolio": "alexmorgan.example.dev",
+    "photo": "",
+    "customFields": []
+  },
+  "summary": "Computer Science undergraduate (GPA 3.85/4.00) focused on backend architecture, distributed APIs, and relational database design using Go, Java, Python, and PostgreSQL. Experienced in shipping team software products under Agile/Scrum workflows.",
+  "education": [
+    {
+      "institution": "Pacific Tech University",
+      "degree": "Bachelor of Computer Science (B.Sc.) - Expected Graduation: Jul 2027",
+      "location": "Jakarta, Indonesia",
+      "period": "Aug 2023 - Present",
+      "details": [
+        "Current GPA: 3.85 / 4.00 (Dean's List)",
+        "Relevant Coursework: Data Structures & Algorithms, Database Systems, Operating Systems, Software Design, Computer Networks"
+      ],
+      "extraFields": []
+    }
+  ],
+  "experience": [
+    {
+      "role": "Backend Engineering Intern",
+      "company": "Northstar Cloud Labs",
+      "location": "Jakarta, Indonesia (Hybrid)",
+      "period": "Jun 2026 - Sep 2026",
+      "bullets": [
+        "Built idempotent billing webhook endpoints in Go and PostgreSQL processing 15,000+ daily sandbox events.",
+        "Optimized slow analytics queries with composite indexing and Redis caching, lowering p95 latency by 46%.",
+        "Wrote automated integration tests in GitHub Actions, raising backend service coverage from 61% to 84%."
+      ],
+      "extraFields": []
+    }
+  ],
+  "volunteering": [],
+  "leadership": [
+    {
+      "organization": "Campus Developer Society",
+      "role": "Lead of Backend Engineering Track",
+      "location": "Jakarta, Indonesia",
+      "period": "Jan 2025 - Dec 2025",
+      "bullets": [
+        "Mentored 45+ undergraduate members through 6 hands-on workshops covering Git workflows, REST APIs, and Docker."
+      ],
+      "extraFields": []
+    }
+  ],
+  "projects": [
+    {
+      "name": "CloudLedger - Multi-Tenant Expense API",
+      "techStack": "Go, PostgreSQL, Redis, Docker, GitHub Actions",
+      "period": "Mar 2026 - May 2026",
+      "bullets": [
+        "Architected role-based multi-tenant ledger API supporting real-time budget alerts and CSV audit exports.",
+        "Implemented token-bucket rate limiting in Redis to sustain 2,500+ requests/sec during load testing."
+      ],
+      "extraFields": []
+    },
+    {
+      "name": "PulseBoard - Team Sprint & Incident Tracker",
+      "techStack": "TypeScript, Node.js, React, PostgreSQL",
+      "period": "Sep 2025 - Dec 2025",
+      "bullets": [
+        "Developed Kanban sprint workspace with real-time status updates and automated SLA breach notifications.",
+        "Coordinated 30+ peer Pull Requests and sprint retrospectives across a 4-person student engineering squad."
+      ],
+      "extraFields": []
+    }
+  ],
+  "awards": [
+    {
+      "title": "1st Place - National Collegiate Cloud Hackathon",
+      "issuer": "OpenCloud Summit",
+      "year": "2026",
+      "extraFields": []
+    }
+  ],
+  "courses": [
+    {
+      "name": "Cloud Practitioner Essentials",
+      "provider": "Example Cloud Academy",
+      "year": "2026",
+      "extraFields": []
+    },
+    {
+      "name": "Relational Database Design & SQL Tuning",
+      "provider": "OpenTech Learning",
+      "year": "2025",
+      "extraFields": []
+    }
+  ],
+  "customSections": [
+    {
+      "id": "cs_highlights",
+      "title": "Core Focus Areas",
+      "enabled": false,
+      "direction": "horizontal",
+      "gridPreset": "4|4|4",
+      "blocks": [
+        {
+          "id": "blk_1",
+          "span": 4,
+          "label": "Backend APIs",
+          "sublabel": "Go & Java",
+          "metaRight": "Primary",
+          "value": "REST & gRPC Services\nPostgreSQL Schema Design",
+          "extraFields": []
+        },
+        {
+          "id": "blk_2",
+          "span": 4,
+          "label": "Cloud & DevOps",
+          "sublabel": "Docker & CI/CD",
+          "metaRight": "Active",
+          "value": "GitHub Actions Pipelines\nRedis Caching & Telemetry",
+          "extraFields": []
+        },
+        {
+          "id": "blk_3",
+          "span": 4,
+          "label": "Team Delivery",
+          "sublabel": "Agile / Scrum",
+          "metaRight": "Workflow",
+          "value": "Code Reviews & Testing\nSystem Architecture Docs",
+          "extraFields": []
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Programming Languages",
+      "items": "Go, Java, Python, TypeScript, SQL (PostgreSQL)"
+    },
+    {
+      "category": "Frameworks & Infrastructure",
+      "items": "Spring Boot, Node.js, React, Docker, Redis, GitHub Actions"
+    },
+    {
+      "category": "Developer Tools",
+      "items": "Git, GitHub, Postman, Linux, Figma"
+    }
+  ],
+  "languages": "Indonesian (Native), English (Fluent - IELTS 7.5)"
+}
