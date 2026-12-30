@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CV Builder - ATS Formal & Offline</title>
+  <title>CV Builder - Offline ATS Resume &amp; CV Builder</title>
   <style>
     :root {
       --bg: #f8fafc;
       --surface: #ffffff;
       --subtle: #f1f5f9;
       --border: #e2e8f0;
+      --border-strong: #cbd5e1;
       --text: #0f172a;
       --muted: #475569;
       --accent: #0f172a;
@@ -28,13 +29,12 @@
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; }
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
 
-    /* Nav */
     nav {
       position: sticky;
       top: 0;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       z-index: 20;
@@ -44,7 +44,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
     .brand {
       font-weight: 700;
@@ -56,11 +56,34 @@
       text-decoration: none;
     }
     .brand-dot { width: 9px; height: 9px; border-radius: 99px; background: var(--blue); }
-    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 13.5px; color: var(--muted); }
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 13.5px; color: var(--muted); }
     .nav-links a { text-decoration: none; font-weight: 500; }
     .nav-links a:hover { color: var(--text); }
 
-    /* Buttons */
+    .lang-seg {
+      display: inline-flex;
+      background: var(--subtle);
+      padding: 3px;
+      border-radius: 8px;
+      gap: 2px;
+    }
+    .lang-seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .lang-seg button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -77,23 +100,14 @@
       transition: all 0.15s;
     }
     .btn:hover { background: var(--subtle); }
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
     .btn-primary:hover { background: #1e293b; }
     .btn-sm { padding: 7px 13px; font-size: 13px; }
 
-    /* Hero */
-    .hero {
-      padding: 68px 0 54px;
-      text-align: center;
-    }
+    .hero { padding: 56px 0 36px; text-align: center; }
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       padding: 4px 12px;
       border-radius: 999px;
       background: var(--green-soft);
@@ -101,45 +115,78 @@
       border: 1px solid #a7f3d0;
       font-size: 12px;
       font-weight: 600;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .hero h1 {
       margin: 0 auto 14px;
-      max-width: 720px;
-      font-size: clamp(28px, 4.5vw, 44px);
+      max-width: 740px;
+      font-size: clamp(28px, 4.4vw, 44px);
       line-height: 1.15;
       letter-spacing: -0.03em;
     }
     .hero p {
-      margin: 0 auto 28px;
-      max-width: 600px;
-      font-size: 16px;
+      margin: 0 auto 24px;
+      max-width: 620px;
+      font-size: 15.5px;
       color: var(--muted);
     }
-    .hero-cta {
-      display: flex;
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .hero-note { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+
+    /* Interactive Screenshot Showcase Tabs */
+    .showcase-wrap { margin: 28px auto 0; max-width: 980px; }
+    .tab-bar {
+      display: inline-flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      margin-bottom: 14px;
     }
-    .hero-note {
-      margin-top: 14px;
-      font-size: 12.5px;
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .shot-frame {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
+    }
+    .shot-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+    .shot-caption {
+      margin-top: 10px;
+      font-size: 13px;
       color: var(--muted);
     }
 
-    /* Sections */
-    section { padding: 48px 0; }
-    .sec-head { margin-bottom: 24px; }
+    section { padding: 44px 0; }
+    .sec-head { margin-bottom: 22px; }
     .sec-head h2 { margin: 0 0 6px; font-size: 24px; letter-spacing: -0.02em; }
     .sec-head p { margin: 0; color: var(--muted); font-size: 14.5px; }
 
-    /* 3-Step Setup Cards */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .step-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -171,12 +218,7 @@
       color: var(--text);
     }
 
-    /* Feature Grid */
-    .feat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
+    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .feat-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -186,13 +228,7 @@
     .feat-card h3 { margin: 0 0 5px; font-size: 14.5px; }
     .feat-card p { margin: 0; font-size: 13px; color: var(--muted); }
 
-    /* Chips */
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .chip {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -200,10 +236,8 @@
       padding: 6px 13px;
       font-size: 13px;
       font-weight: 500;
-      color: var(--text);
     }
 
-    /* OS Tabs for Setup */
     .os-box {
       margin-top: 18px;
       background: var(--surface);
@@ -244,58 +278,77 @@
   <nav>
     <div class="container nav-inner">
       <a class="brand" href="#"><span class="brand-dot"></span>CV Builder</a>
-      <div class="nav-links">
-        <a href="#setup">Cara Setup</a>
-        <a href="#fitur">Fitur</a>
-        <a href="#bidang">10 Bidang</a>
-        <a class="btn btn-primary btn-sm" href="https://github.com/rfsyhmmm/cv-builder/archive/refs/heads/main.zip">Download ZIP</a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#preview" data-i18n="nav_preview">Preview</a>
+          <a href="#setup" data-i18n="nav_setup">Instalasi</a>
+          <a href="#fitur" data-i18n="nav_features">Fitur</a>
+          <a href="#bidang" data-i18n="nav_fields">10 Bidang</a>
+        </div>
+        <div class="lang-seg">
+          <button id="lang-id" class="active" onclick="setLang('id')">ID</button>
+          <button id="lang-en" onclick="setLang('en')">EN</button>
+        </div>
+        <a class="btn btn-primary btn-sm" href="https://github.com/rfsyhmmm/cv-builder/archive/refs/heads/main.zip" data-i18n="nav_download">Download ZIP</a>
       </div>
     </div>
   </nav>
 
   <header class="hero">
     <div class="container">
-      <div class="pill">100% Offline &amp; Privat - Gratis Tanpa Login</div>
-      <h1>Buat CV ATS Formal Siap Screening dalam Hitungan Menit</h1>
-      <p>
+      <div class="pill" data-i18n="hero_pill">100% Offline &amp; Privat - Gratis Tanpa Login</div>
+      <h1 data-i18n="hero_title">Buat CV ATS Formal Siap Screening dalam Hitungan Menit</h1>
+      <p data-i18n="hero_desc">
         Aplikasi CV Builder lokal dengan 5 layout standar internasional &amp; Indonesia, 10 preset bidang pekerjaan, editor grid 12-kolom, serta ekspor PDF Searchable dan Word (.docx) murni.
       </p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="https://github.com/rfsyhmmm/cv-builder/archive/refs/heads/main.zip">Download Aplikasi (.zip)</a>
-        <a class="btn" href="https://github.com/rfsyhmmm/cv-builder" target="_blank">Lihat di GitHub</a>
+        <a class="btn btn-primary" href="https://github.com/rfsyhmmm/cv-builder/archive/refs/heads/main.zip" data-i18n="cta_download">Download Aplikasi (.zip)</a>
+        <a class="btn" href="https://github.com/rfsyhmmm/cv-builder" target="_blank" data-i18n="cta_repo">Lihat di GitHub</a>
       </div>
-      <div class="hero-note">Berjalan 100% di komputer Anda sendiri - data CV tidak pernah diunggah ke server mana pun.</div>
+      <div class="hero-note" data-i18n="hero_note">Berjalan 100% di komputer Anda sendiri - data CV tidak pernah diunggah ke server mana pun.</div>
+
+      <div id="preview" class="showcase-wrap">
+        <div class="tab-bar">
+          <button class="tab-btn active" data-shot="main" onclick="switchShot('main')" data-i18n="tab_main">Editor &amp; Preview A4</button>
+          <button class="tab-btn" data-shot="grid" onclick="switchShot('grid')" data-i18n="tab_grid">Custom Grid (4|4|4)</button>
+          <button class="tab-btn" data-shot="guide" onclick="switchShot('guide')" data-i18n="tab_guide">Panduan Interaktif (?)</button>
+        </div>
+        <div class="shot-frame">
+          <img id="shot-img" src="screenshots/preview-main.png" alt="CV Builder Preview" />
+        </div>
+        <div id="shot-caption" class="shot-caption"></div>
+      </div>
     </div>
   </header>
 
   <section id="setup">
     <div class="container">
       <div class="sec-head">
-        <h2>Setup Lokal dalam 3 Langkah</h2>
-        <p>Tidak perlu konfigurasi manual - paket library dipasang otomatis saat pertama kali dijalankan.</p>
+        <h2 data-i18n="setup_title">Setup Lokal dalam 3 Langkah</h2>
+        <p data-i18n="setup_sub">Tidak perlu konfigurasi manual - paket library dipasang otomatis saat pertama kali dijalankan.</p>
       </div>
 
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-num">1</div>
-          <h3>Unduh &amp; Ekstrak ZIP</h3>
-          <p>Klik tombol <strong>Download Aplikasi (.zip)</strong> di atas, lalu klik kanan file hasil unduhan dan pilih <strong>Extract All</strong>.</p>
+          <h3 data-i18n="s1_title">Unduh &amp; Ekstrak ZIP</h3>
+          <p data-i18n="s1_desc">Klik tombol <strong>Download Aplikasi (.zip)</strong> di atas, lalu klik kanan file hasil unduhan dan pilih <strong>Extract All</strong>.</p>
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
-          <h3>Klik Dua Kali <code>start.bat</code></h3>
-          <p>Buka folder hasil ekstrak lalu klik dua kali <code>start.bat</code> (Windows). Dependensi Python akan otomatis terpasang pada pembukaan pertama.</p>
+          <h3 data-i18n="s2_title">Klik Dua Kali <code>start.bat</code></h3>
+          <p data-i18n="s2_desc">Buka folder hasil ekstrak lalu klik dua kali <code>start.bat</code> (Windows). Dependensi Python otomatis terpasang pada pembukaan pertama.</p>
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
-          <h3>Isi CV &amp; Export PDF / DOCX</h3>
-          <p>Browser otomatis membuka <code>http://127.0.0.1:8788</code>. Pilih bidang, isi data, dan ekspor langsung ke PDF Searchable atau DOCX.</p>
+          <h3 data-i18n="s3_title">Isi CV &amp; Export PDF / DOCX</h3>
+          <p data-i18n="s3_desc">Browser otomatis membuka <code>http://127.0.0.1:8788</code>. Pilih bidang, isi data, dan ekspor langsung ke PDF Searchable atau DOCX.</p>
         </div>
       </div>
 
       <div class="os-box">
-        <strong>Prasyarat:</strong> Pastikan <strong>Python 3.10+</strong> sudah terpasang (<a href="https://www.python.org/downloads/" target="_blank" style="color:var(--blue);">python.org/downloads</a> - centang <em>Add Python to PATH</em> saat instalasi).
-        <div class="cmd-block"># Pengguna macOS / Linux:
+        <span data-i18n="prereq"><strong>Prasyarat:</strong> Pastikan <strong>Python 3.10+</strong> sudah terpasang (<a href="https://www.python.org/downloads/" target="_blank" style="color:var(--blue);">python.org/downloads</a> - centang <em>Add Python to PATH</em> saat instalasi).</span>
+        <div class="cmd-block"># macOS / Linux:
 chmod +x start.sh
 ./start.sh</div>
       </div>
@@ -305,34 +358,34 @@ chmod +x start.sh
   <section id="fitur">
     <div class="container">
       <div class="sec-head">
-        <h2>Fitur Utama</h2>
-        <p>Dirancang agar lolos mesin ATS sekaligus rapi secara visual.</p>
+        <h2 data-i18n="feat_title">Fitur Utama</h2>
+        <p data-i18n="feat_sub">Dirancang agar lolos mesin ATS sekaligus rapi secara visual.</p>
       </div>
 
       <div class="feat-grid">
         <div class="feat-card">
-          <h3>5 Layout Formal</h3>
-          <p>Classic, Academic, Compact Tech, Hybrid (tanpa foto), dan ID Photo (dengan upload foto profil 3x4 otomatis center-crop).</p>
+          <h3 data-i18n="f1_t">5 Layout Formal</h3>
+          <p data-i18n="f1_d">Classic, Academic, Compact Tech, Hybrid (tanpa foto), dan ID Photo (dengan upload foto profil 3x4 otomatis center-crop).</p>
         </div>
         <div class="feat-card">
-          <h3>PDF Searchable &amp; DOCX Native</h3>
-          <p>Ekspor PDF berbasis vektor teks murni (bukan gambar) dan DOCX rapi berbasis tab-stop yang mudah diedit ulang di Word atau Drive.</p>
+          <h3 data-i18n="f2_t">PDF Searchable &amp; DOCX Native</h3>
+          <p data-i18n="f2_d">Ekspor PDF berbasis vektor teks murni (bukan gambar) dan DOCX rapi berbasis tab-stop yang mudah diedit ulang.</p>
         </div>
         <div class="feat-card">
-          <h3>Custom Section &amp; Grid 12-Kolom</h3>
-          <p>Tambah section bebas dalam mode Vertikal atau Horizontal (<code>12</code>, <code>6|6</code>, <code>8|4</code>, <code>4|4|4</code>, <code>3|3|3|3</code>) lengkap dengan drag-and-drop blok.</p>
+          <h3 data-i18n="f3_t">Custom Section &amp; Grid 12-Kolom</h3>
+          <p data-i18n="f3_d">Tambah section bebas dalam mode Vertikal atau Horizontal (<code>12</code>, <code>6|6</code>, <code>8|4</code>, <code>4|4|4</code>, <code>3|3|3|3</code>) dengan drag-and-drop blok.</p>
         </div>
         <div class="feat-card">
-          <h3>Toggle &amp; Drag Urutan Section</h3>
-          <p>Matikan section yang belum relevan (misal Work Experience untuk mahasiswa) dan atur ulang urutan section secara dinamis.</p>
+          <h3 data-i18n="f4_t">Toggle &amp; Drag Urutan Section</h3>
+          <p data-i18n="f4_d">Matikan section yang belum relevan (misal Work Experience untuk mahasiswa) dan atur ulang urutan section secara dinamis.</p>
         </div>
         <div class="feat-card">
-          <h3>Kanvas A4 / Letter + Batas Halaman</h3>
-          <p>Ukuran kanvas 1:1 sesuai fisik A4 &amp; US Letter dengan garis indikator otomatis agar tahu apakah CV melintas ke halaman 2.</p>
+          <h3 data-i18n="f5_t">Kanvas A4 / Letter + Batas Halaman</h3>
+          <p data-i18n="f5_d">Ukuran kanvas 1:1 sesuai fisik A4 &amp; US Letter dengan garis indikator otomatis agar tahu apakah CV melintas ke halaman 2.</p>
         </div>
         <div class="feat-card">
-          <h3>Edit Canvas &amp; Panduan Interaktif</h3>
-          <p>Aktifkan toggle Edit Canvas untuk mengedit langsung di dokumen (sinkron dua arah ke form kiri) serta panduan animasi lewat tombol <code>?</code>.</p>
+          <h3 data-i18n="f6_t">Edit Canvas &amp; Panduan Interaktif</h3>
+          <p data-i18n="f6_d">Aktifkan toggle Edit Canvas untuk mengedit langsung di dokumen (sinkron dua arah ke form kiri) serta panduan animasi lewat tombol <code>?</code>.</p>
         </div>
       </div>
     </div>
@@ -341,8 +394,8 @@ chmod +x start.sh
   <section id="bidang">
     <div class="container">
       <div class="sec-head">
-        <h2>Preset Otomatis untuk 10 Bidang Pekerjaan</h2>
-        <p>Cari bidang Anda langsung dari dropdown di editor untuk menyesuaikan layout dan section khusus secara otomatis.</p>
+        <h2 data-i18n="fields_title">Preset Otomatis untuk 10 Bidang Pekerjaan</h2>
+        <p data-i18n="fields_sub">Cari bidang Anda langsung dari dropdown di editor untuk menyesuaikan layout dan section khusus secara otomatis.</p>
       </div>
       <div class="chips">
         <span class="chip">Software, IT &amp; Data</span>
@@ -360,10 +413,143 @@ chmod +x start.sh
   </section>
 
   <footer>
-    <div class="container">
+    <div class="container" data-i18n="footer">
       CV Builder - Gratis, Open-Source, dan 100% Berjalan Lokal Offline.
     </div>
   </footer>
 
+  <script>
+    const SHOTS = {
+      main: {
+        src: "screenshots/preview-main.png",
+        id: "Tampilan split-screen: pencarian 10 bidang pekerjaan, toggle section, form editor di kiri, dan live preview A4 di kanan.",
+        en: "Split-screen workspace: searchable 10-industry presets, section toggles, form editor on the left, and live A4 preview on the right."
+      },
+      grid: {
+        src: "screenshots/preview-custom-grid.png",
+        id: "Custom Section dengan grid 12-kolom (4|4|4) yang bisa di-drag-and-drop dan langsung tampil presisi di kanvas A4.",
+        en: "Custom Section with a 12-column proportional grid (4|4|4), drag-and-drop blocks, and instant A4 preview rendering."
+      },
+      guide: {
+        src: "screenshots/preview-guide.png",
+        id: "Panduan interaktif beranimasi dengan spotlight transparan yang dapat dibuka kapan saja melalui tombol (?).",
+        en: "Interactive animated onboarding tour with translucent spotlight popups, reopenable anytime via the (?) button."
+      }
+    };
+
+    const I18N = {
+      id: {
+        nav_preview: "Preview",
+        nav_setup: "Instalasi",
+        nav_features: "Fitur",
+        nav_fields: "10 Bidang",
+        nav_download: "Download ZIP",
+        hero_pill: "100% Offline & Privat - Gratis Tanpa Login",
+        hero_title: "Buat CV ATS Formal Siap Screening dalam Hitungan Menit",
+        hero_desc: "Aplikasi CV Builder lokal dengan 5 layout standar internasional & Indonesia, 10 preset bidang pekerjaan, editor grid 12-kolom, serta ekspor PDF Searchable dan Word (.docx) murni.",
+        cta_download: "Download Aplikasi (.zip)",
+        cta_repo: "Lihat di GitHub",
+        hero_note: "Berjalan 100% di komputer Anda sendiri - data CV tidak pernah diunggah ke server mana pun.",
+        tab_main: "Editor & Preview A4",
+        tab_grid: "Custom Grid (4|4|4)",
+        tab_guide: "Panduan Interaktif (?)",
+        setup_title: "Setup Lokal dalam 3 Langkah",
+        setup_sub: "Tidak perlu konfigurasi manual - paket library dipasang otomatis saat pertama kali dijalankan.",
+        s1_title: "Unduh & Ekstrak ZIP",
+        s1_desc: "Klik tombol <strong>Download Aplikasi (.zip)</strong> di atas, lalu klik kanan file hasil unduhan dan pilih <strong>Extract All</strong>.",
+        s2_title: "Klik Dua Kali <code>start.bat</code>",
+        s2_desc: "Buka folder hasil ekstrak lalu klik dua kali <code>start.bat</code> (Windows). Dependensi Python otomatis terpasang pada pembukaan pertama.",
+        s3_title: "Isi CV & Export PDF / DOCX",
+        s3_desc: "Browser otomatis membuka <code>http://127.0.0.1:8788</code>. Pilih bidang, isi data, dan ekspor langsung ke PDF Searchable atau DOCX.",
+        prereq: '<strong>Prasyarat:</strong> Pastikan <strong>Python 3.10+</strong> sudah terpasang (<a href="https://www.python.org/downloads/" target="_blank" style="color:var(--blue);">python.org/downloads</a> - centang <em>Add Python to PATH</em> saat instalasi).',
+        feat_title: "Fitur Utama",
+        feat_sub: "Dirancang agar lolos mesin ATS sekaligus rapi secara visual.",
+        f1_t: "5 Layout Formal",
+        f1_d: "Classic, Academic, Compact Tech, Hybrid (tanpa foto), dan ID Photo (dengan upload foto profil 3x4 otomatis center-crop).",
+        f2_t: "PDF Searchable & DOCX Native",
+        f2_d: "Ekspor PDF berbasis vektor teks murni (bukan gambar) dan DOCX rapi berbasis tab-stop yang mudah diedit ulang.",
+        f3_t: "Custom Section & Grid 12-Kolom",
+        f3_d: "Tambah section bebas dalam mode Vertikal atau Horizontal (<code>12</code>, <code>6|6</code>, <code>8|4</code>, <code>4|4|4</code>, <code>3|3|3|3</code>) dengan drag-and-drop blok.",
+        f4_t: "Toggle & Drag Urutan Section",
+        f4_d: "Matikan section yang belum relevan (misal Work Experience untuk mahasiswa) dan atur ulang urutan section secara dinamis.",
+        f5_t: "Kanvas A4 / Letter + Batas Halaman",
+        f5_d: "Ukuran kanvas 1:1 sesuai fisik A4 & US Letter dengan garis indikator otomatis agar tahu apakah CV melintas ke halaman 2.",
+        f6_t: "Edit Canvas & Panduan Interaktif",
+        f6_d: "Aktifkan toggle Edit Canvas untuk mengedit langsung di dokumen (sinkron dua arah ke form kiri) serta panduan animasi lewat tombol <code>?</code>.",
+        fields_title: "Preset Otomatis untuk 10 Bidang Pekerjaan",
+        fields_sub: "Cari bidang Anda langsung dari dropdown di editor untuk menyesuaikan layout dan section khusus secara otomatis.",
+        footer: "CV Builder - Gratis, Open-Source, dan 100% Berjalan Lokal Offline."
+      },
+      en: {
+        nav_preview: "Preview",
+        nav_setup: "Installation",
+        nav_features: "Features",
+        nav_fields: "10 Industries",
+        nav_download: "Download ZIP",
+        hero_pill: "100% Offline & Private - Free, No Login Required",
+        hero_title: "Build Formal, ATS-Ready Resumes & CVs in Minutes",
+        hero_desc: "A local-first CV Builder featuring 5 formal layouts, 10 searchable industry presets, a custom 12-column grid builder, and native Searchable PDF & Word (.docx) export.",
+        cta_download: "Download App (.zip)",
+        cta_repo: "View on GitHub",
+        hero_note: "Runs 100% on your own machine - your resume data is never uploaded to any server.",
+        tab_main: "Editor & A4 Preview",
+        tab_grid: "Custom Grid (4|4|4)",
+        tab_guide: "Interactive Guide (?)",
+        setup_title: "3-Step Local Setup",
+        setup_sub: "No manual configuration - Python dependencies install automatically on first launch.",
+        s1_title: "Download & Extract ZIP",
+        s1_desc: "Click <strong>Download App (.zip)</strong> above, then right-click the downloaded archive and select <strong>Extract All</strong>.",
+        s2_title: "Double-Click <code>start.bat</code>",
+        s2_desc: "Open the extracted folder and double-click <code>start.bat</code> (Windows). Required Python packages install automatically on first run.",
+        s3_title: "Fill & Export PDF / DOCX",
+        s3_desc: "Your browser opens <code>http://127.0.0.1:8788</code> automatically. Pick an industry preset, edit your CV, and export Searchable PDF or DOCX.",
+        prereq: '<strong>Prerequisite:</strong> Install <strong>Python 3.10+</strong> (<a href="https://www.python.org/downloads/" target="_blank" style="color:var(--blue);">python.org/downloads</a> - check <em>Add Python to PATH</em> during setup).',
+        feat_title: "Key Features",
+        feat_sub: "Engineered for ATS parser accuracy and crisp visual typography.",
+        f1_t: "5 Formal Layouts",
+        f1_d: "Classic, Academic, Compact Tech, Hybrid (photo-free), and ID Photo (with 3x4 portrait upload and automatic center-crop).",
+        f2_t: "Searchable PDF & Native DOCX",
+        f2_d: "Exports pure vector text PDFs (never screenshots) and clean tab-stop DOCX files ready for further editing.",
+        f3_t: "Custom Section & 12-Column Grid",
+        f3_d: "Add custom sections in Vertical or Horizontal mode (<code>12</code>, <code>6|6</code>, <code>8|4</code>, <code>4|4|4</code>, <code>3|3|3|3</code>) with drag-and-drop blocks.",
+        f4_t: "Toggle & Drag Section Order",
+        f4_d: "Toggle any section ON/OFF (e.g., hide Work Experience for students) and dynamically reorder both built-in and custom sections.",
+        f5_t: "A4 / Letter Canvas + Page Guides",
+        f5_d: "1:1 physical A4 & US Letter canvas with automatic page-break guides so you immediately know if content crosses page 1.",
+        f6_t: "Edit Canvas & Interactive Tour",
+        f6_d: "Enable Edit Canvas to type directly on the paper with two-way form sync, plus an animated spotlight tour via the <code>?</code> button.",
+        fields_title: "Automatic Presets for 10 Career Industries",
+        fields_sub: "Search your target field directly in the editor to apply tailored layouts, specialized sections, or full synthetic mockups.",
+        footer: "CV Builder - Free, Open-Source, and 100% Local Offline."
+      }
+    };
+
+    let currentLang = "id";
+    let currentShot = "main";
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("lang-id").classList.toggle("active", lang === "id");
+      document.getElementById("lang-en").classList.toggle("active", lang === "en");
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (I18N[lang][key] !== undefined) el.innerHTML = I18N[lang][key];
+      });
+      switchShot(currentShot);
+    }
+
+    function switchShot(key) {
+      currentShot = key;
+      const item = SHOTS[key];
+      document.getElementById("shot-img").src = item.src;
+      document.getElementById("shot-caption").textContent = item[currentLang];
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.shot === key);
+      });
+    }
+
+    setLang("id");
+  </script>
 </body>
 </html>

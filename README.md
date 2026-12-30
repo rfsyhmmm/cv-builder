@@ -1,20 +1,132 @@
+<div align="center">
+
 # ATS CV Builder
 
-Aplikasi web lokal offline untuk membuat CV ATS formal dengan 5 pilihan layout (Classic, Academic, Compact Tech, Hybrid, ID Photo) dan preset otomatis untuk 10 bidang pekerjaan.
+**100% Offline, Privacy-First ATS Resume & CV Builder**  
+5 Formal Layouts · 10 Industry Presets · Custom 12-Column Grid · Searchable PDF & Native DOCX Export
 
-## Fitur Utama
-- **5 Layout Formal**: Classic, Academic, Compact Tech, Hybrid (tanpa foto), dan ID Photo (dengan upload foto profil 3x4).
-- **10 Preset Bidang Pekerjaan**: Pencarian bidang pekerjaan (Software/IT, Finance, Engineering, Healthcare, Academia, Product/Creative, Business/Ops, Legal, Education, Mahasiswa/Fresh Graduate) yang otomatis mengatur section khusus + opsi mockup contoh.
-- **Toggle & Urutan Section Dinamis**: Aktifkan/nonaktifkan tiap section dan atur urutannya dengan drag-and-drop.
-- **Custom Section & Grid 12-Kolom**: Mode Vertikal atau Horizontal (`12`, `6|6`, `8|4`, `4|4|4`, `3|3|3|3`), drag-and-drop blok, dan atribut custom.
-- **Kanvas A4 & Letter + Deteksi Lintas Halaman**: Ukuran kanvas 1:1 sesuai A4 / US Letter lengkap dengan garis batas halaman otomatis.
-- **Edit Canvas (Two-Way Sync)**: Toggle `Edit Canvas` untuk mengedit teks langsung di kanvas dokumen sambil otomatis sinkron dengan form kiri.
-- **Panduan Interaktif (`?`)**: Tour animasi fitur untuk pengguna baru.
-- **Ekspor**: PDF Searchable (`.pdf`), Word native (`.docx`), dan simpan/muat JSON.
+<p>
+  <strong>Language:</strong>
+  <code>English</code> · <a href="README.id.md">Bahasa Indonesia</a>
+</p>
 
-## Cara Menjalankan (< 5 Klik, Offline)
-1. Unduh & ekstrak repository ini (ZIP).
-2. Klik dua kali `start.bat` (Windows) atau jalankan `./start.sh` (macOS/Linux). Paket Python otomatis dipasang pada pembukaan pertama.
-3. Browser otomatis membuka `http://127.0.0.1:8788`.
+<p>
+  <a href="#description">Description</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#career-presets">Career Presets</a> ·
+  <a href="https://rfsyhmmm.github.io/cv-builder/">Setup Guide Page</a>
+</p>
 
-> Halaman panduan publik tersedia di folder `docs/` (siap diaktifkan via GitHub Pages: **Settings -> Pages -> Branch `main` -> Folder `/docs`**).
+</div>
+
+---
+
+## Description
+
+**ATS CV Builder** is a lightweight, local-first web application designed to build clean, formal, ATS-friendly resumes and CVs without uploading personal data to external servers.
+
+Every export produces:
+- **Searchable Vector PDF (`.pdf`)** with selectable text layers and exact 0pt left/right margin alignment (never rasterized screenshots).
+- **Native Word Document (`.docx`)** using clean paragraphs and right-aligned tab stops (zero layout tables on standard ATS formats), ready to edit in Word or upload directly to cloud document editors.
+
+![Main Editor and Live A4 Preview](docs/screenshots/preview-main.png)
+
+---
+
+## Screenshots
+
+<details open>
+<summary><strong>1. Split-Screen Editor &amp; Live A4 / Letter Preview</strong></summary>
+<br />
+
+![Split-Screen Editor and Live A4 Preview](docs/screenshots/preview-main.png)
+
+</details>
+
+<details>
+<summary><strong>2. Custom Section &amp; 12-Column Proportional Grid (4|4|4)</strong></summary>
+<br />
+
+![Custom Section 12-Column Grid Builder](docs/screenshots/preview-custom-grid.png)
+
+</details>
+
+<details>
+<summary><strong>3. Interactive Animated Onboarding Guide (?)</strong></summary>
+<br />
+
+![Interactive Animated Onboarding Guide](docs/screenshots/preview-guide.png)
+
+</details>
+
+---
+
+## Features
+
+| Feature | Details |
+| :--- | :--- |
+| **5 Formal Layouts** | `Classic`, `Academic`, `Compact Tech`, `Hybrid` (photo-free), and `ID Photo` (with 3x4 portrait photo uploader and automatic center-crop). |
+| **10 Searchable Career Presets** | Search your industry to auto-configure optimal layout, section toggles, specialized custom sections, or load a complete synthetic mockup. |
+| **Toggle & Dynamic Section Order** | Turn any section ON/OFF (e.g., disable Work Experience for undergraduates) and drag-and-drop to reorder built-in or custom sections. |
+| **Custom Section & 12-Col Grid** | Build Vertical or Horizontal (`12`, `6\|6`, `8\|4`, `4\|4\|4`, `3\|3\|3\|3`) sections with drag-and-drop blocks and custom `Label: Value` attributes. |
+| **Exact A4 / Letter Canvas** | 1:1 physical canvas sizing (`A4` & `US Letter`) with automatic page-break guides so you immediately know if your CV crosses page 1. |
+| **Two-Way Edit Canvas** | Toggle `Edit Canvas` ON to edit text directly on the document sheet while syncing live to the left form fields. |
+| **Interactive Guide (`?`)** | Built-in translucent spotlight tour with live animations for new users, reopenable anytime from the top bar. |
+| **Offline Privacy & JSON Backup** | Runs 100% locally (`http://127.0.0.1:8788`). Save/Load `.json` snapshots anytime with custom export filenames. |
+
+---
+
+## Installation
+
+Setup takes **less than 5 clicks** - dependencies install automatically on first launch.
+
+> **Prerequisite:** [Python 3.10+](https://www.python.org/downloads/) installed (check *"Add Python to PATH"* during Windows installation).
+
+<details open>
+<summary><strong>Windows (3 Steps - Recommended)</strong></summary>
+
+1. Download the repository ZIP: [**Download ZIP**](https://github.com/rfsyhmmm/cv-builder/archive/refs/heads/main.zip) and **Extract All**.
+2. Open the extracted folder and double-click **`start.bat`** *(first run automatically installs `flask`, `reportlab`, `python-docx`, and `Pillow`)*.
+3. Your browser opens **`http://127.0.0.1:8788`** automatically.
+
+</details>
+
+<details>
+<summary><strong>macOS / Linux</strong></summary>
+
+```bash
+git clone https://github.com/rfsyhmmm/cv-builder.git
+cd cv-builder
+chmod +x start.sh
+./start.sh
+```
+
+</details>
+
+<details>
+<summary><strong>Run Automated Test Suite</strong></summary>
+
+```bash
+python tests/test_exports.py
+```
+
+</details>
+
+---
+
+## Career Presets
+
+Built-in searchable presets automatically configure relevant layouts and specialized sections:
+
+- **Software, IT & Data** - `Projects`, `Technical Skills`, `Certifications`
+- **Finance, Accounting & Consulting** - `Education`, `Selected Deal & Advisory Experience`, `Licenses`
+- **Engineering & Manufacturing** - `Technical Projects`, `Safety Standards & Technical Licenses` (`6|6`)
+- **Healthcare & Clinical** - `Licenses & Registrations` (`6|6`), `Clinical Rotations`
+- **Academia, Research & Science** - `Research Experience`, `Publications & Conferences`, `Teaching`
+- **Product, Marketing & Creative** - `Core Competencies`, `Key Impact & Campaign Highlights` (`4|4|4`)
+- **Business, Operations & HR** - `Operational Achievements` (`4|4|4`), `Certifications`
+- **Legal & Compliance** - `Bar Admissions & Licenses`, `Representative Matters`
+- **Education & Teaching** - `Teaching Credentials` (`6|6`), `Volunteering`, `Awards`
+- **Fresh Graduate / Student & Internship** - `Education` first, `Projects`, `Organizations`, `Volunteering` (`Work Experience` OFF)
