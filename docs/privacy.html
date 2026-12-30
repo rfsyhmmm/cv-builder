@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy &amp; Terms - ATS CV Builder</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --blue: #2563eb;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); }
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 22px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot { width: 9px; height: 9px; border-radius: 99px; background: var(--blue); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .lang-seg {
+      display: inline-flex;
+      background: var(--subtle);
+      padding: 3px;
+      border-radius: 8px;
+      gap: 2px;
+    }
+    .lang-seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .lang-seg button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+    }
+    .back-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .back-link:hover { color: var(--text); }
+
+    main {
+      max-width: 860px;
+      margin: 34px auto 60px;
+      padding: 0 22px;
+    }
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 34px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+    .notice {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      margin: 26px 0 10px;
+      font-size: 17.5px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p { margin: 0 0 12px; font-size: 14.5px; color: #1e293b; }
+    ul { margin: 0 0 14px; padding-left: 20px; font-size: 14.5px; color: #1e293b; }
+    li { margin-bottom: 7px; }
+    code {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+    }
+    .mit-box {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #334155;
+      white-space: pre-wrap;
+      margin-top: 12px;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 26px;
+    }
+    @media (max-width: 640px) {
+      .doc-card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>CV Builder</a>
+      <div class="nav-right">
+        <a class="back-link" href="index.html" id="back-link">&larr; Kembali</a>
+        <div class="lang-seg">
+          <button id="lang-id" class="active" onclick="setLang('id')">ID</button>
+          <button id="lang-en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <article class="doc-card" id="content"></article>
+    <footer id="foot-note"></footer>
+  </main>
+
+  <script>
+    const MIT_TEXT = `MIT License - Copyright (c) 2026 rfsyhmmm
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`;
+
+    const PAGES = {
+      id: {
+        back: "&larr; Kembali ke Beranda",
+        foot: 'Dokumen resmi juga tersedia di repositori: <a href="https://github.com/rfsyhmmm/cv-builder/blob/main/PRIVACY.md" target="_blank">PRIVACY.md</a> &middot; <a href="https://github.com/rfsyhmmm/cv-builder/blob/main/LICENSE" target="_blank">MIT LICENSE</a>',
+        html: `
+          <h1>Kebijakan Privasi, Ketentuan Penggunaan &amp; Penafian</h1>
+          <div class="meta">Terakhir diperbarui: 30 Desember 2026 &middot; Proyek: ATS CV Builder (<code>rfsyhmmm/cv-builder</code>)</div>
+
+          <div class="notice">
+            <strong>Persetujuan Penggunaan:</strong> Dengan mengunduh, mengekstrak, memasang, mengakses, atau menjalankan ATS CV Builder ("Perangkat Lunak"), Anda menyatakan telah membaca, memahami, dan menyetujui seluruh Kebijakan Privasi, Ketentuan Penggunaan, Batasan Tanggung Jawab, serta Lisensi MIT di bawah ini. Jika tidak setuju, harap hentikan penggunaan dan hapus Perangkat Lunak dari perangkat Anda.
+          </div>
+
+          <h2>1. Kebijakan Privasi (Nol Pengumpulan Data CV)</h2>
+          <ul>
+            <li><strong>100% Lokal &amp; Offline:</strong> Seluruh data pribadi, isi CV, foto profil, cadangan JSON, dan hasil ekspor PDF/DOCX diproses sepenuhnya di komputer Anda sendiri melalui server lokal (<code>127.0.0.1</code>). Pembuat proyek tidak memiliki akses serta tidak pernah mengumpulkan, mengirim, menyimpan, atau menjual data CV Anda.</li>
+            <li><strong>Penyimpanan Lokal Browser (<code>localStorage</code>):</strong> Draf sementara dan preferensi panduan hanya disimpan di browser lokal Anda (origin <code>127.0.0.1</code>) dan dapat dihapus kapan saja melalui pengaturan browser.</li>
+            <li><strong>Tanpa Telemetri di Aplikasi:</strong> Aplikasi lokal (<code>app.py</code> dan <code>static/*</code>) bebas SDK analitik, bebas pelacak, dan tidak melakukan koneksi keluar membawa data pribadi.</li>
+            <li><strong>Layanan Pihak Ketiga (Khusus Distribusi):</strong> GitHub / GitHub Pages (hosting kode, rilis ZIP, penghitung unduhan agregat, stars) dan PyPI (unduhan 4 paket open-source ke <code>.venv</code> dengan <code>--no-cache-dir</code> pada setup pertama) beroperasi di bawah kebijakan privasi masing-masing penyedia.</li>
+          </ul>
+
+          <h2>2. Ketentuan Penggunaan &amp; Tanggung Jawab Pengguna</h2>
+          <ul>
+            <li><strong>Verifikasi Sumber Resmi:</strong> Pastikan Anda hanya mengunduh dari repositori resmi <code>github.com/rfsyhmmm/cv-builder</code>. Pengelola tidak bertanggung jawab atas versi modifikasi dari pihak ketiga.</li>
+            <li><strong>Cadangan &amp; Pemeriksaan Mandiri:</strong> Anda bertanggung jawab penuh menyimpan backup file <code>.json</code>/<code>.pdf</code>/<code>.docx</code> serta memeriksa akurasi isi, format, dan privasi dokumen sebelum mengirimkannya ke rekruter atau pihak mana pun.</li>
+            <li><strong>Keamanan Perangkat Lokal:</strong> Menjalankan skrip lokal (<code>start.bat</code>, <code>start.sh</code>, <code>uninstall.bat</code>, <code>uninstall.sh</code>) serta menjaga instalasi Python, antivirus, dan sistem operasi perangkat sepenuhnya merupakan tanggung jawab Anda sendiri.</li>
+            <li><strong>Penggunaan Sah:</strong> Dilarang menggunakan Perangkat Lunak untuk membuat dokumen palsu, kredensial fiktif, atau tujuan yang melanggar hukum.</li>
+          </ul>
+
+          <h2>3. Penafian Garansi ("Sebagaimana Adanya" / AS-IS) &amp; Tanpa Jaminan Rekrutmen</h2>
+          <p>Perangkat Lunak disediakan secara gratis <strong>"SEBAGAIMANA ADANYA" (AS-IS)</strong> tanpa garansi tersurat maupun tersirat (termasuk bebas error, kelayakan pakai, atau kesesuaian tujuan tertentu).</p>
+          <p>Meskipun tata letak dirancang mengikuti praktik umum ramah ATS, setiap perusahaan memakai mesin ATS dan kriteria penilaian berbeda. Pembuat proyek <strong>tidak menjamin</strong> CV Anda pasti lolos seluruh sistem ATS, memperoleh panggilan wawancara, atau diterima bekerja.</p>
+
+          <h2>4. Batasan Tanggung Jawab (Limitation of Liability)</h2>
+          <p>Sejauh diizinkan secara maksimal oleh hukum yang berlaku, <strong>pembuat, pemegang hak cipta, maupun kontributor tidak bertanggung jawab atas segala kerugian langsung, tidak langsung, insidental, khusus, konsekuensial, maupun punitif</strong> - termasuk kehilangan data/file, hilangnya peluang kerja/bisnis, gangguan perangkat atau konfigurasi komputer, maupun kerugian materiil/immateriil lainnya - yang timbul dari pengunduhan, pemasangan, penggunaan, penghapusan (uninstall), atau ketergantungan pada Perangkat Lunak dan hasil ekspornya.</p>
+          <p>Satu-satunya upaya penyelesaian apabila Anda tidak puas adalah berhenti menggunakan Perangkat Lunak dan menghapus foldernya dari perangkat Anda.</p>
+
+          <h2>5. Ringkasan Lisensi MIT</h2>
+          <div class="mit-box">${MIT_TEXT}</div>
+        `
+      },
+      en: {
+        back: "&larr; Back to Home",
+        foot: 'Official copies are also in the repository: <a href="https://github.com/rfsyhmmm/cv-builder/blob/main/PRIVACY.md" target="_blank">PRIVACY.md</a> &middot; <a href="https://github.com/rfsyhmmm/cv-builder/blob/main/LICENSE" target="_blank">MIT LICENSE</a>',
+        html: `
+          <h1>Privacy Policy, Terms of Use &amp; Disclaimer</h1>
+          <div class="meta">Last updated: December 30, 2026 &middot; Project: ATS CV Builder (<code>rfsyhmmm/cv-builder</code>)</div>
+
+          <div class="notice">
+            <strong>Acceptance of Terms:</strong> By downloading, extracting, installing, accessing, or running ATS CV Builder ("the Software"), you acknowledge that you have read, understood, and agreed to this Privacy Policy, Terms of Use, Limitation of Liability, and the MIT License below. If you disagree, please stop using and delete the Software from your device immediately.
+          </div>
+
+          <h2>1. Privacy Policy (Zero Resume Data Collection)</h2>
+          <ul>
+            <li><strong>100% Local &amp; Offline Processing:</strong> All personal information, CV contents, profile photos, JSON backups, and exported PDF/DOCX documents are processed strictly on your own device via <code>127.0.0.1</code>. The author has zero access to and never collects, transmits, stores, or sells your resume data.</li>
+            <li><strong>Browser Local Storage (<code>localStorage</code>):</strong> Temporary drafts and tour preferences stay inside your local browser storage scoped to <code>127.0.0.1</code> and may be cleared anytime via browser settings.</li>
+            <li><strong>Zero Embedded Telemetry:</strong> The local application (<code>app.py</code> and <code>static/*</code>) contains no analytics SDKs, tracking pixels, or outbound personal data transfers.</li>
+            <li><strong>Third-Party Distribution Platforms:</strong> GitHub / GitHub Pages (code hosting, release ZIP downloads, aggregate download counters, stars) and PyPI (first-run installation of 4 open-source packages into a local <code>.venv</code> with <code>--no-cache-dir</code>) operate under their own respective privacy policies.</li>
+          </ul>
+
+          <h2>2. Terms of Use &amp; User Responsibilities</h2>
+          <ul>
+            <li><strong>Official Source Verification:</strong> You are responsible for downloading the Software solely from the official repository (<code>github.com/rfsyhmmm/cv-builder</code>). The maintainer is not liable for modified third-party copies.</li>
+            <li><strong>Backups &amp; Final Review:</strong> You are solely responsible for backing up your <code>.json</code>/<code>.pdf</code>/<code>.docx</code> files and verifying formatting, accuracy, and privacy before submitting documents to employers or third parties.</li>
+            <li><strong>Device &amp; Environment Security:</strong> Running local scripts (<code>start.bat</code>, <code>start.sh</code>, <code>uninstall.bat</code>, <code>uninstall.sh</code>) and maintaining Python, antivirus, OS security, and backups remain entirely your responsibility.</li>
+            <li><strong>Lawful Use:</strong> You agree not to use the Software to produce fraudulent credentials, falsified records, or unlawful content.</li>
+          </ul>
+
+          <h2>3. No Warranty ("AS IS") &amp; No Hiring Guarantee</h2>
+          <p>The Software is provided free of charge <strong>"AS IS"</strong>, without warranty of any kind, express or implied, including merchantability, fitness for a particular purpose, error-free rendering, or non-infringement.</p>
+          <p>While layouts follow ATS-friendly standards, ATS parsers and hiring criteria differ across employers. The author makes <strong>no guarantee</strong> that using the Software will pass every ATS check, secure interviews, or result in employment.</p>
+
+          <h2>4. Limitation of Liability</h2>
+          <p>To the maximum extent permitted by applicable law, <strong>in no event shall the author, copyright holder, or contributors be liable for any direct, indirect, incidental, special, consequential, or punitive damages</strong> - including loss of data or files, loss of employment or business opportunity, device or configuration issues, or any other loss - arising out of downloading, installing, running, uninstalling, or relying on the Software or its exported outputs.</p>
+          <p>Your sole and exclusive remedy for dissatisfaction is to discontinue use and delete the application folder from your device.</p>
+
+          <h2>5. MIT License Summary</h2>
+          <div class="mit-box">${MIT_TEXT}</div>
+        `
+      }
+    };
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById("lang-id").classList.toggle("active", lang === "id");
+      document.getElementById("lang-en").classList.toggle("active", lang === "en");
+      document.getElementById("back-link").innerHTML = PAGES[lang].back;
+      document.getElementById("content").innerHTML = PAGES[lang].html;
+      document.getElementById("foot-note").innerHTML = PAGES[lang].foot;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    setLang(params.get("lang") === "en" ? "en" : "id");
+  </script>
+</body>
+</html>

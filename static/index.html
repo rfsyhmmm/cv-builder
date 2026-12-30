@@ -1116,6 +1116,58 @@
       text-align: right;
     }
     @keyframes tourBlink { 50% { opacity: 0; } }
+
+    .legal-foot {
+      margin: 14px 0 8px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .legal-foot a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .legal-foot a:hover { text-decoration: underline; }
+
+    .legal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .legal-backdrop.open { display: flex; }
+    .legal-modal {
+      width: min(560px, 100%);
+      max-height: 82vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+      font-size: 13px;
+      line-height: 1.6;
+      color: #1e293b;
+    }
+    .legal-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .legal-modal-head h3 { margin: 0; font-size: 15.5px; color: var(--text); }
+    .legal-modal h4 { margin: 14px 0 4px; font-size: 13.5px; color: var(--text); }
+    .legal-modal p { margin: 0 0 8px; }
+    .legal-modal ul { margin: 0 0 10px; padding-left: 18px; }
+    .legal-modal li { margin-bottom: 4px; }
   </style>
 </head>
 <body>
@@ -1194,6 +1246,10 @@
       </div>
 
       <div id="sections-container"></div>
+      <div class="legal-foot">
+        100% Offline &amp; Privat -
+        <a href="#" onclick="openLegalModal(); return false;">Privacy Policy &amp; Terms (MIT License)</a>
+      </div>
     </section>
 
     <section class="preview-pane">
@@ -1216,6 +1272,27 @@
   </div>
 
   <div id="toast" class="toast"></div>
+
+  <div id="legal-backdrop" class="legal-backdrop" onclick="if(event.target===this) closeLegalModal()">
+    <div class="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+      <div class="legal-modal-head">
+        <h3 id="legal-modal-title">Privacy Policy, Terms &amp; Disclaimer (MIT License)</h3>
+        <button class="btn" style="height:28px;padding:0 10px;" onclick="closeLegalModal()">Tutup</button>
+      </div>
+      <p>Dengan menjalankan ATS CV Builder, Anda menyetujui ketentuan dalam <code>PRIVACY.md</code> dan <code>LICENSE</code> (MIT License):</p>
+      <h4>1. Privasi 100% Lokal &amp; Offline</h4>
+      <ul>
+        <li>Seluruh isi CV, foto profil, dan file ekspor diproses sepenuhnya di komputer Anda (<code>127.0.0.1</code>) tanpa pernah diunggah ke server mana pun.</li>
+        <li>Draf lokal hanya tersimpan di <code>localStorage</code> browser Anda dan dapat dihapus kapan saja.</li>
+      </ul>
+      <h4>2. Tanggung Jawab Pengguna</h4>
+      <ul>
+        <li>Anda bertanggung jawab penuh menyimpan cadangan file <code>.json</code>/<code>.pdf</code>/<code>.docx</code> serta memeriksa isi dokumen sebelum dikirimkan ke rekruter.</li>
+      </ul>
+      <h4>3. Penafian Garansi ("AS-IS") &amp; Batasan Tanggung Jawab</h4>
+      <p>Aplikasi ini disediakan secara gratis <strong>"SEBAGAIMANA ADANYA" (AS-IS)</strong> tanpa garansi apa pun dan tanpa jaminan kelulusan ATS atau penerimaan kerja. Pembuat proyek tidak bertanggung jawab atas segala kerugian langsung maupun tidak langsung, kehilangan data, atau gangguan perangkat yang timbul dari penggunaan aplikasi ini.</p>
+    </div>
+  </div>
 
   <!-- Interactive Translucent Onboarding Guide -->
   <div id="tour-layer" class="tour-layer" aria-hidden="true">
@@ -1241,5 +1318,18 @@
   <script src="/static/presets.js"></script>
   <script src="/static/app.js"></script>
   <script src="/static/tour.js"></script>
+  <script>
+    function openLegalModal() {
+      const el = document.getElementById("legal-backdrop");
+      if (el) el.classList.add("open");
+    }
+    function closeLegalModal() {
+      const el = document.getElementById("legal-backdrop");
+      if (el) el.classList.remove("open");
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLegalModal();
+    });
+  </script>
 </body>
 </html>

@@ -9,6 +9,7 @@
   <a href="https://github.com/rfsyhmmm/cv-builder/releases"><img src="https://img.shields.io/github/downloads/rfsyhmmm/cv-builder/total?style=flat-square&color=2563eb&label=Downloads" alt="Downloads" /></a>
   <a href="https://github.com/rfsyhmmm/cv-builder/releases/latest"><img src="https://img.shields.io/github/v/release/rfsyhmmm/cv-builder?style=flat-square&color=059669&label=Release" alt="Latest Release" /></a>
   <a href="https://github.com/rfsyhmmm/cv-builder/stargazers"><img src="https://img.shields.io/github/stars/rfsyhmmm/cv-builder?style=flat-square&color=0f172a&label=Stars" alt="Stars" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" alt="MIT License" /></a>
 </p>
 
 <p>
@@ -22,6 +23,7 @@
   <a href="#features">Features</a> ·
   <a href="#installation">Installation</a> ·
   <a href="#career-presets">Career Presets</a> ·
+  <a href="#privacy-and-legal">Privacy &amp; Terms</a> ·
   <a href="https://rfsyhmmm.github.io/cv-builder/">Setup Guide Page</a>
 </p>
 
@@ -149,3 +151,13 @@ Built-in searchable presets automatically configure relevant layouts and special
 - **Legal & Compliance** - `Bar Admissions & Licenses`, `Representative Matters`
 - **Education & Teaching** - `Teaching Credentials` (`6|6`), `Volunteering`, `Awards`
 - **Fresh Graduate / Student & Internship** - `Education` first, `Projects`, `Organizations`, `Volunteering` (`Work Experience` OFF)
+
+---
+
+## Privacy & Legal
+
+By downloading, installing, or running this software, you agree to the [**Privacy Policy & Terms of Use**](PRIVACY.md) ([web version](https://rfsyhmmm.github.io/cv-builder/privacy.html?lang=en)) and the [**MIT License**](LICENSE):
+
+- **Zero CV Data Collection:** All personal data and exported files remain strictly on your device (`127.0.0.1`).
+- **Provided "AS IS":** Distributed free of charge without warranty of any kind and with no guarantee of specific ATS or hiring outcomes.
+- **Limitation of Liability:** The author and copyright holder are not liable for any direct or indirect damages, data loss, or device issues arising from use of the software. Always verify downloaded sources and back up your CV files.
